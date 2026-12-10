@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Morya Melts — Sacred Botanicals</title>
 <meta name="description" content="Morya Melts by Kajal — handmade scented candles, hand-poured by Kajal. Pan-India delivery, order on WhatsApp." />
 <meta name="theme-color" content="#0a1f14" />
@@ -137,6 +137,25 @@ footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,
   .scroll-hint{bottom:calc(15.5svh + env(safe-area-inset-bottom))}
   .counter{display:none}
   .corner small{display:none}
+}
+
+/* ===== PHONE poster composition (<=640): stacked clear zones =====
+   nav (60px) -> top strip -> italic pair -> giant type -> candle -> lockup.
+   No zone overlaps another; giant word crops symmetrically by design. */
+@media(max-width:640px){
+  .top-strip{top:calc(66px + env(safe-area-inset-top));font-size:11px;letter-spacing:.16em;padding:0 12px}
+  .corner{top:calc(96px + env(safe-area-inset-top));max-width:43vw;font-size:13.5px;line-height:1.32}
+  .corner.tl{left:20px}.corner.tr{right:20px}
+  .giant{top:calc(162px + env(safe-area-inset-top));font-size:20vw;width:124vw;line-height:.96}
+  .candle-poster{width:min(64vw,300px);bottom:15svh}
+  .shadow-blob{width:min(60vw,290px);bottom:13.4svh}
+  .lockup{bottom:calc(3svh + env(safe-area-inset-bottom));padding:0 20px}
+  .lockup .name{font-size:clamp(30px,8.6vw,38px)}
+  .lockup .tag{margin-top:7px;font-size:10px;letter-spacing:.3em}
+  .cta{padding:14px 26px;margin-bottom:14px}
+  .scroll-hint{left:20px;bottom:calc(16svh + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.26em}
+  .dots{right:14px;gap:9px}
+  .scene{object-position:center 58%}
 }
 @media(prefers-reduced-motion:reduce){
   .cta{transition:none}

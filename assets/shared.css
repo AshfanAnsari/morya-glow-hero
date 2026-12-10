@@ -159,3 +159,59 @@
  .marquee-track{animation:none}.rv2{transform:none}.rv2.in{transition:opacity 200ms ease}
  .bag-drawer,.faq-a{transition:none}
 }
+
+/* ===== PHONE composition (<=640): its own layout, not shrunk desktop ===== */
+@media(max-width:640px){
+ .nav{gap:7px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+ .brand{font-size:15px;letter-spacing:.07em}
+ .icon-btn{width:40px;height:40px;flex:0 0 40px}
+ .explore-btn{height:40px;padding:0 14px;font-size:13px}
+ .search-bar-mobile{top:calc(60px + env(safe-area-inset-top));left:12px;right:12px}
+ .bag-drawer{width:min(360px,94vw);padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+ .bag-close{width:44px;height:44px}
+ .qty button{width:40px;height:40px}
+ .bag-checkout{min-height:52px;display:grid;place-items:center}
+ .marquee{padding:16px 0}
+ .marquee-track{gap:24px;padding-right:24px}
+ .marquee-track span{font-size:20px}
+ .marquee-track img{width:72px;height:46px}
+ .section{padding:60px 20px}
+ .statement h2{font-size:40px}
+ .statement p{font-size:16px}
+ .sec-head{margin-bottom:22px}
+ .sec-head h2{font-size:34px}
+ .sec-head a{padding:10px 0 10px 10px}
+ .scent-row{gap:12px;padding:20px 4px;min-height:72px}
+ .scent-row .no{width:28px;font-size:15px}
+ .scent-row .nm{font-size:26px}
+ .story{gap:26px}
+ .story img{aspect-ratio:4/3;border-radius:24px}
+ .story h2{font-size:38px}
+ .story p{font-size:16px}
+ .quiz{border-radius:28px;padding:40px 20px}
+ .quiz h2{font-size:36px}
+ .moods{gap:9px;margin-top:26px}
+ .mood{min-height:48px;padding:0 18px;font-size:14px}
+ .quiz-result .row{flex-direction:column;align-items:stretch}
+ .quiz-result .btn{justify-content:center;margin-top:12px}
+ .step{padding:26px 22px;border-radius:22px}
+ .faq-q{padding:20px 2px;font-size:16px;min-height:64px}
+ .final-cta{border-radius:28px;padding:52px 22px}
+ .final-cta h2{font-size:40px}
+ .foot{padding:56px 20px 0}
+ .foot-grid{gap:30px}
+ .foot a{padding:10px 0}
+ .giant-foot{font-size:12.4vw;margin-top:44px}
+ .cat-hero{padding:calc(104px + env(safe-area-inset-top)) 20px 6px}
+ .cat-hero h1{font-size:44px}
+ .cat-hero p{font-size:15.5px}
+ .cat-search{margin-top:26px}
+ .cat-grid{padding:32px 16px calc(72px + env(safe-area-inset-bottom));gap:12px}
+ .cat-card{padding:10px 10px 16px;border-radius:22px;scroll-margin-top:84px}
+ .cat-card img{border-radius:15px}
+ .cat-card h3{font-size:19px;margin:14px 4px 0}
+ .cat-card p{font-size:13.5px;margin:5px 4px 0}
+ .cat-actions{margin:14px 4px 0}
+ .add-btn{min-height:48px}
+ .order-link{min-height:42px;display:grid;place-items:center}
+}
