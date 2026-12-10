@@ -35,14 +35,6 @@ function addToBag(id,btn){const g=getBag();g[id]=(g[id]||0)+1;setBag(g);
     setTimeout(()=>{btn.textContent=t;btn.classList.remove('added');},1400);}}
 function openBag(o){document.getElementById('bag-drawer')?.classList.toggle('open',o);
   document.getElementById('bag-scrim')?.classList.toggle('open',o);}
-function searchInto(input,box){
-  const q=input.value.trim().toLowerCase();
-  if(!q){box.classList.remove('open');box.innerHTML='';return;}
-  const hits=PRODUCTS.filter(p=>(p.name+' '+p.line).toLowerCase().includes(q));
-  box.innerHTML=hits.length?hits.map(p=>`<a href="catalogue.html#${p.id}"><img src="${p.img}" alt=""/>${p.name}</a>`).join('')
-    :'<div class="none">No candle by that name yet — try “lotus” or “rose”.</div>';
-  box.classList.add('open');
-}
 document.addEventListener('DOMContentLoaded',()=>{
   renderBag();
   document.getElementById('bag-btn')?.addEventListener('click',()=>openBag(true));
@@ -52,16 +44,109 @@ document.addEventListener('DOMContentLoaded',()=>{
   const nav=document.querySelector('.nav');
   const onScroll=()=>nav?.classList.toggle('solid',scrollY>40||document.body.classList.contains('cat-page'));
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-  /* search: laptop field + phone expanding bar */
-  const dIn=document.getElementById('search-input'),dBox=document.getElementById('search-results');
-  if(dIn){dIn.addEventListener('input',()=>searchInto(dIn,dBox));
-    dIn.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='catalogue.html?q='+encodeURIComponent(dIn.value.trim());});
-    document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))dBox.classList.remove('open');});}
-  const toggle=document.getElementById('search-toggle'),mBar=document.getElementById('search-bar-mobile'),
-        mIn=document.getElementById('search-input-mobile'),mBox=document.getElementById('search-results-mobile');
-  if(toggle){toggle.addEventListener('click',()=>{mBar.classList.toggle('open');if(mBar.classList.contains('open'))mIn.focus();});
-    mIn.addEventListener('input',()=>searchInto(mIn,mBox));
-    mIn.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='catalogue.html?q='+encodeURIComponent(mIn.value.trim());});}
+  /* search modal — Saba / Noor Maison Vengeance UI pattern, ported:
+     overlay panel, input row + ESC, filter tag chips, grouped result
+     rows, keyboard nav, history step so Back closes search. */
+  const sm=document.createElement('div');
+  sm.className='sm-overlay';sm.id='smOverlay';sm.hidden=true;
+  sm.innerHTML=`<div class="sm-panel" role="dialog" aria-modal="true" aria-label="Search the candles">
+    <div class="sm-inputrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="smInput" type="text" placeholder="Search candles — try 'lotus' or 'amber'" autocomplete="off" aria-label="Search candles">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="sm-tags" id="smTags"></div>
+    <div class="sm-results" id="smResults"></div>
+    <div class="sm-foot"><span>↑↓ to browse</span><span>Enter to open</span><span>Handmade by Kajal</span></div>
+  </div>`;
+  document.body.appendChild(sm);
+  const smInput=sm.querySelector('#smInput'),smTags=sm.querySelector('#smTags'),smRes=sm.querySelector('#smResults');
+  const TAGS={'All':null,'Floral':['lotus-pond','rose','tulip','floral-urli'],'Fresh':['sea-glass','lotus-pond'],
+    'Warm':['citrus-cinnamon','sacred-amber','bear'],'Sacred':['sacred-botanicals','sacred-amber','floral-urli'],
+    'Playful':['floral-car','bear','tulip']};
+  let smTag='All',smActive=0,smCurrent=[];
+  Object.keys(TAGS).forEach(t=>{
+    const b=document.createElement('button');
+    b.className='sm-tag'+(t==='All'?' on':'');b.textContent=t;
+    b.addEventListener('click',()=>{smTag=t;
+      smTags.querySelectorAll('.sm-tag').forEach(x=>x.classList.toggle('on',x.textContent===t));
+      smActive=0;smRender();smInput.focus();});
+    smTags.appendChild(b);
+  });
+  function smMatches(p){
+    if(TAGS[smTag]&&!TAGS[smTag].includes(p.id))return false;
+    const q=smInput.value.trim().toLowerCase();if(!q)return true;
+    const keys=(p.name+' '+p.line).toLowerCase();
+    return q.split(/\s+/).every(tok=>keys.includes(tok));
+  }
+  function smRender(){
+    smCurrent=PRODUCTS.filter(smMatches);
+    smActive=Math.min(smActive,Math.max(0,smCurrent.length-1));
+    if(!smCurrent.length){
+      smRes.innerHTML='<div class="sm-empty">No candles match — try &lsquo;lotus&rsquo;, &lsquo;rose&rsquo; or &lsquo;amber&rsquo;.</div>';return;
+    }
+    smRes.innerHTML='<div class="sm-group">The Collection</div>'+smCurrent.map((p,i)=>`
+      <div class="sm-row${i===smActive?' active':''}" data-i="${i}">
+        <button class="sm-row-main" data-open="${p.id}">
+          <img src="${p.img}" alt=""/>
+          <span><span class="nm">${p.name}</span><span class="mt">${p.line}</span></span>
+        </button>
+        <button class="sm-add" data-add="${p.id}">Add to bag</button>
+      </div>`).join('');
+    smRes.querySelectorAll('.sm-row').forEach(row=>{
+      const i=+row.dataset.i;
+      row.querySelector('[data-open]').addEventListener('click',()=>smSelect(smCurrent[i]));
+      row.querySelector('[data-add]').addEventListener('click',e=>addToBag(smCurrent[i].id,e.currentTarget));
+      row.addEventListener('mousemove',()=>{if(i!==smActive){smActive=i;smRes.querySelectorAll('.sm-row').forEach((r,j)=>r.classList.toggle('active',j===i));}});
+    });
+  }
+  let smPushed=false,smSavedY=0;
+  function smOpen(){
+    sm.hidden=false;document.body.style.overflow='hidden';smSavedY=scrollY||0;
+    if(!smPushed){try{history.pushState({moryaSearch:1},'');smPushed=true;}catch(e){}}
+    smActive=0;smRender();
+    setTimeout(()=>{smInput.focus();smInput.select();},30);
+  }
+  function smHide(){
+    sm.hidden=true;document.body.style.overflow='';
+    if((scrollY||0)!==smSavedY)scrollTo(0,smSavedY);
+  }
+  function smClose(){if(smPushed)history.back();else smHide();}
+  let smPendingNav=null;
+  addEventListener('popstate',()=>{if(smPushed){smPushed=false;if(!sm.hidden)smHide();
+    if(smPendingNav){const u=smPendingNav;smPendingNav=null;location.href=u;}}});
+  function smSelect(p){
+    if(!p)return;
+    const card=document.getElementById(p.id);
+    if(card&&document.body.classList.contains('cat-page')){
+      smClose();
+      setTimeout(()=>{
+        card.scrollIntoView({behavior:'smooth',block:'center'});
+        card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1900);
+      },60);
+    }else if(smPushed){
+      /* wait for the history step to unwind before navigating, else
+         history.back() cancels the navigation */
+      smPendingNav='catalogue.html#'+p.id;
+      history.back();
+      setTimeout(()=>{if(smPendingNav){const u=smPendingNav;smPendingNav=null;location.href=u;}},400);
+    }else location.href='catalogue.html#'+p.id;
+  }
+  window.__openSearch=smOpen;
+  document.getElementById('search-trigger')?.addEventListener('click',smOpen);
+  document.getElementById('search-toggle')?.addEventListener('click',smOpen);
+  document.getElementById('cat-filter')?.addEventListener('click',smOpen);
+  sm.addEventListener('click',e=>{if(e.target===sm)smClose();});
+  smInput.addEventListener('input',()=>{smActive=0;smRender();});
+  smInput.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();smActive=Math.min(smActive+1,smCurrent.length-1);smRes.querySelectorAll('.sm-row').forEach((r,j)=>r.classList.toggle('active',j===smActive));}
+    else if(e.key==='ArrowUp'){e.preventDefault();smActive=Math.max(smActive-1,0);smRes.querySelectorAll('.sm-row').forEach((r,j)=>r.classList.toggle('active',j===smActive));}
+    else if(e.key==='Enter'){e.preventDefault();smSelect(smCurrent[smActive]);}
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sm.hidden?smOpen():smClose();}
+    else if(e.key==='Escape'&&!sm.hidden)smClose();
+  });
   /* quiz */
   const moods=document.querySelectorAll('.mood'),result=document.getElementById('quiz-result');
   moods.forEach(m=>m.addEventListener('click',()=>{

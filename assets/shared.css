@@ -215,3 +215,36 @@
  .add-btn{min-height:48px}
  .order-link{min-height:42px;display:grid;place-items:center}
 }
+
+/* ---------- search modal (Saba / Noor Maison Vengeance UI pattern, ported) ---------- */
+.sm-overlay{position:fixed;inset:0;z-index:130;background:rgba(7,25,16,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;justify-content:center;align-items:flex-start;padding:7vh 14px 14px}
+.sm-overlay[hidden]{display:none}
+.sm-panel{width:min(620px,100%);background:#fff;border:1px solid rgba(18,53,36,.16);border-radius:18px;box-shadow:0 30px 80px rgba(7,25,16,.45);overflow:hidden;animation:smIn .22s cubic-bezier(.22,1,.36,1);color:var(--ink)}
+@keyframes smIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.sm-inputrow{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(18,53,36,.12)}
+.sm-inputrow svg{width:19px;height:19px;color:#8a6420;flex-shrink:0}
+.sm-inputrow input{flex:1;min-width:0;background:none;border:none;outline:none;color:#211a12;caret-color:#8a6420;font-family:'Archivo',sans-serif;font-size:16.5px}
+.sm-inputrow input::placeholder{color:#8a7a5f}
+.sm-inputrow kbd{font-family:'Archivo',sans-serif;font-size:10px;letter-spacing:.12em;color:#6d5836;border:1px solid rgba(18,53,36,.3);border-radius:6px;padding:4px 7px}
+.sm-tags{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 2px}
+.sm-tag{font-family:'Archivo',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#6d5836;border:1px solid rgba(18,53,36,.3);background:none;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.sm-tag.on{background:#123524;color:#fdf6e3;border-color:#123524}
+.sm-results{max-height:46vh;overflow-y:auto;padding:8px}
+.sm-group{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#6d5836;padding:8px 10px 4px}
+.sm-row{display:flex;align-items:center;gap:6px;width:100%;border-radius:12px;padding:4px 4px 4px 10px;color:#211a12}
+.sm-row.active{background:rgba(18,53,36,.08)}
+.sm-row-main{display:flex;align-items:center;gap:13px;flex:1;min-width:0;min-height:56px;text-align:left;background:none;border:none;cursor:pointer;color:inherit;font-family:'Archivo',sans-serif;padding:4px 0}
+.sm-row img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.sm-row .nm{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;line-height:1.1;display:block}
+.sm-row .mt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a6748;margin-top:3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-add{flex-shrink:0;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(18,53,36,.3);background:#f7f1e3;color:#123524;font:700 12.5px 'Archivo',sans-serif;cursor:pointer}
+.sm-add.added{background:#123524;color:#fdf6e3}
+.sm-empty{padding:18px 12px;text-align:center;color:#6d5836;font-size:14px}
+.sm-foot{display:flex;gap:18px;padding:9px 16px;border-top:1px solid rgba(18,53,36,.12);color:#6d5836;font-size:11px;letter-spacing:.06em}
+.search-trigger{cursor:pointer;text-align:left}
+@media(max-width:760px){.sm-overlay{padding:5vh 10px 10px}.sm-results{max-height:52vh}.sm-inputrow kbd{display:none}}
+@media(prefers-reduced-motion:reduce){.sm-panel{animation:none}}
+.search-trigger{width:190px;height:42px;border-radius:999px;border:1px solid rgba(253,246,227,.35);background:rgba(253,246,227,.12);color:rgba(253,246,227,.75);padding:0 16px 0 38px;font:500 14px 'Archivo',sans-serif;align-items:center}
+@media(min-width:1024px){.search-trigger{display:flex}}
+.cat-card.flash{outline:3px solid #e8c37a;outline-offset:3px;transition:outline .3s}
+.sm-row-main>span{min-width:0;flex:1}
