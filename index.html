@@ -3,90 +3,104 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Morya Melts — What's one new scent you're lighting?</title>
+<title>Morya Melts — Sacred Botanicals</title>
 <meta name="description" content="Morya Melts by Kajal — handmade scented candles, hand-poured in small batches. Pan-India delivery, order on WhatsApp." />
-<meta name="theme-color" content="#dfe9fb" />
+<meta name="theme-color" content="#0a1f14" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
-body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;color:#101828;overflow-x:hidden;background:#e8effc}
+body{font-family:'Archivo',system-ui,sans-serif;color:#f5eedd;overflow-x:hidden;background:#07130c}
 a{color:inherit}
-/* ---------- pinned Pepsi-style stage ---------- */
-#stage-wrap{height:560vh;position:relative}
-#stage{position:sticky;top:0;height:100svh;overflow:hidden;
-  background:linear-gradient(115deg,var(--g1,#ffffff) 0%,var(--g2,#eef3fe) 42%,var(--g3,#d7e4fb) 100%)}
-.wordmark{position:absolute;top:max(22px,4.5svh);left:0;right:0;text-align:center;z-index:30;
-  font-weight:800;font-size:clamp(17px,2vw,21px);letter-spacing:-.02em;color:var(--wm,#0b0f16);transition:color .6s}
-.copy{position:absolute;z-index:20;left:7vw;top:21svh;max-width:88vw}
-h1{font-weight:900;letter-spacing:-.035em;line-height:.98;font-size:clamp(40px,10.4vw,80px);
-  background:linear-gradient(180deg,var(--h1,#2f7bff) 0%,var(--h2,#5b9bff) 52%,var(--h3,#a8c8ff) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-h1 .mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-h1 .line{display:block;will-change:transform;white-space:nowrap}
-.sub{margin-top:26px;font-size:clamp(16px,4.4vw,21px);font-weight:600;color:var(--sub,#1c3d7a);transition:color .6s}
-.sub .pink{color:#ef8fb5}
-.biz{margin-top:12px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:var(--biz,rgba(28,61,122,.72));max-width:34ch;line-height:1.5;transition:color .6s}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:15px 26px;border-radius:999px;
-  background:#1faa55;color:#fff;font-weight:700;font-size:16px;text-decoration:none;min-height:52px;
-  box-shadow:0 14px 34px rgba(31,170,85,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .5s}
-body[data-state="4"] .cta{opacity:1;transform:none;pointer-events:auto}
-.signature{position:absolute;z-index:20;right:7vw;bottom:6.5svh;text-align:left;font-style:italic;transition:color .6s}
-.signature b{display:block;font-size:clamp(19px,5vw,24px);font-weight:700;letter-spacing:.06em;color:var(--sig,#2f7bff)}
-.signature span{font-size:clamp(14px,3.8vw,17px);color:var(--sig2,#5a6b8c)}
-.scroll-hint{position:absolute;z-index:20;left:7vw;bottom:6.5svh;font-size:12px;font-weight:700;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--biz,rgba(28,61,122,.6));transition:opacity .4s,color .6s}
-body:not([data-state="0"]) .scroll-hint{opacity:0}
-.dots{position:absolute;z-index:20;right:7vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--dot,rgba(47,123,255,.28));transition:all .4s}
-.dots i.on{background:var(--dot-on,#2f7bff);transform:scale(1.5)}
+/* ---------- pinned poster stage: each scroll section = one perfume poster ---------- */
+#stage-wrap{height:580vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#07130c}
+.scene{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:center 62%;z-index:1;opacity:0;will-change:opacity,transform}
+.scene.s4{filter:hue-rotate(-24deg) saturate(1.45) brightness(.68) contrast(1.08)}
+.wash{position:absolute;inset:0;z-index:2;background:var(--wash,rgba(6,26,16,.28));mix-blend-mode:multiply;transition:background .8s;pointer-events:none}
+.glow{position:absolute;z-index:3;left:50%;top:52%;width:120vmin;height:120vmin;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,var(--glow,rgba(255,196,96,.20)) 0%,transparent 58%);transition:background .8s}
+.vignette{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(ellipse 92% 78% at 50% 46%,transparent 52%,rgba(0,0,0,.55) 100%),
+             linear-gradient(180deg,rgba(0,0,0,.42),transparent 18%,transparent 74%,rgba(0,0,0,.62))}
+/* giant thin serif behind candle, cropped by frame (depth sandwich) */
+.giant{position:absolute;z-index:5;left:50%;top:17svh;transform:translateX(-50%);width:140vw;text-align:center;pointer-events:none;
+  font-family:'Fraunces',Georgia,serif;font-weight:340;letter-spacing:.015em;line-height:.94;color:#fdf6e3;
+  font-size:23.5vw;text-transform:uppercase;text-shadow:0 6px 44px rgba(0,0,0,.45)}
+.giant .mask{display:block;overflow:hidden;padding-bottom:.05em;margin-bottom:-.05em}
+.giant .line{display:block;white-space:nowrap;will-change:transform}
 #candle-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:10;opacity:0;transition:opacity .8s;pointer-events:none}
 #candle-canvas.is-ready{opacity:1}
-.candle-poster{position:absolute;z-index:9;left:50%;bottom:4svh;transform:translateX(-50%);width:min(62vw,340px);
-  filter:drop-shadow(0 34px 30px rgba(40,60,120,.28));transition:opacity .8s}
+.candle-poster{position:absolute;z-index:9;left:50%;bottom:13svh;transform:translateX(-50%);width:min(58vw,330px);
+  filter:drop-shadow(0 38px 34px rgba(0,0,0,.6));transition:opacity .8s}
 .candle-poster.is-hidden{opacity:0}
-.shadow-blob{position:absolute;z-index:8;left:50%;bottom:3.2svh;transform:translateX(-50%);width:min(52vw,300px);height:34px;
-  border-radius:50%;background:radial-gradient(ellipse,rgba(45,70,140,.30),transparent 68%);filter:blur(6px)}
-/* glass bubbles (CSS glass; library liquid-glass-js is for DOM refraction panels — heavier than these orbs need) */
-.bubble{position:absolute;z-index:15;border-radius:50%;display:grid;place-items:center;pointer-events:none;
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.34) 42%,rgba(170,200,255,.20) 72%,rgba(140,175,245,.30));
-  border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 -10px 18px rgba(120,160,240,.28),inset 0 8px 14px rgba(255,255,255,.8),0 16px 30px rgba(70,105,190,.16);
-  backdrop-filter:blur(2px);will-change:transform}
-.bubble svg{width:44%;height:44%;fill:var(--icon,#3c4a63);transition:fill .6s}
-.b1{width:58px;height:58px;left:7vw;bottom:36svh}
-.b2{width:42px;height:42px;left:15vw;bottom:44svh}
-.b3{width:80px;height:80px;right:9vw;bottom:40svh}
-.b4{width:40px;height:40px;right:5vw;bottom:50svh}
-.b5{width:64px;height:64px;right:5vw;bottom:27svh}
+.shadow-blob{position:absolute;z-index:8;left:50%;bottom:11.5svh;transform:translateX(-50%);width:min(56vw,320px);height:36px;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 68%);filter:blur(7px)}
+/* falling leaves / petals */
+.leaf{position:absolute;z-index:15;top:-6svh;pointer-events:none;will-change:transform;opacity:.9;
+  border-radius:2px 70% 2px 70%;background:linear-gradient(135deg,var(--leaf,#d99a3c),var(--leaf2,#8a4d12));
+  box-shadow:inset 0 0 6px rgba(0,0,0,.35)}
+.leaf.back{z-index:4;filter:blur(1.6px);opacity:.65}
+/* poster microcopy frame */
+.top-strip{position:absolute;z-index:20;top:max(18px,3.2svh);left:0;right:0;text-align:center;
+  font-family:'Fraunces',Georgia,serif;font-size:12.5px;letter-spacing:.14em;color:rgba(253,246,227,.92);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.corner{position:absolute;z-index:20;top:8.5svh;max-width:38vw;font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-size:clamp(14px,4vw,19px);line-height:1.35;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.corner.tl{left:6vw;text-align:left}
+.corner.tr{right:6vw;text-align:right}
+.corner small{display:block;margin-top:8px;font-family:'Archivo',sans-serif;font-style:normal;font-size:9.5px;
+  letter-spacing:.26em;text-transform:uppercase;color:rgba(253,246,227,.75)}
+/* bottom name + letterspaced tagline lockup */
+.lockup{position:absolute;z-index:20;left:0;right:0;bottom:calc(4.2svh + env(safe-area-inset-bottom));text-align:center;padding:0 5vw}
+.lockup .name{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(32px,9.5vw,52px);line-height:1.02;
+  color:#fdf6e3;text-shadow:0 4px 26px rgba(0,0,0,.75)}
+.lockup .tag{margin-top:9px;font-size:10.5px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--accent,#e8c37a);transition:color .6s}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;padding:15px 28px;border-radius:999px;
+  background:#1faa55;color:#fff;font-weight:700;font-size:16px;text-decoration:none;min-height:52px;
+  box-shadow:0 16px 38px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .5s}
+body[data-state="4"] .cta{opacity:1;transform:none;pointer-events:auto}
+.dots{position:absolute;z-index:20;right:5vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(253,246,227,.32);transition:all .4s}
+.dots i.on{background:var(--accent,#e8c37a);transform:scale(1.55)}
+.scroll-hint{position:absolute;z-index:20;left:6vw;bottom:calc(4.6svh + env(safe-area-inset-bottom));font-size:11px;font-weight:700;
+  letter-spacing:.3em;text-transform:uppercase;color:rgba(253,246,227,.8);transition:opacity .4s;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+body:not([data-state="0"]) .scroll-hint{opacity:0}
+.counter{position:absolute;z-index:20;right:6vw;bottom:calc(4.6svh + env(safe-area-inset-bottom));
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15px;color:rgba(253,246,227,.85);text-shadow:0 2px 10px rgba(0,0,0,.8)}
 /* ---------- after the pin: products + footer ---------- */
-.products{position:relative;z-index:5;background:linear-gradient(180deg,#f4f8ff,#e6eefc);padding:12svh 7vw 8svh}
-.products h2{font-size:clamp(34px,9vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1.02;
-  background:linear-gradient(180deg,#2f7bff,#a8c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.products p{margin:16px 0 40px;color:#33507f;font-weight:500;max-width:46ch;line-height:1.6}
+.products{position:relative;z-index:5;background:linear-gradient(180deg,#160b08,#0d1a10);padding:12svh 7vw 8svh}
+.products h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(38px,10vw,68px);line-height:1.04;color:#fdf6e3}
+.products h2 em{font-style:italic;color:#e8c37a}
+.products p{margin:18px 0 42px;color:rgba(245,238,221,.78);font-weight:500;max-width:46ch;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.grid figure{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(60,90,170,.14)}
+.grid figure{border-radius:18px;overflow:hidden;background:#1c130c;box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.grid figcaption{padding:13px 16px;font-weight:700;font-size:15px;color:#1c3d7a}
-footer{background:#0e2a1c;color:#eaf4ec;padding:10svh 7vw calc(8svh + env(safe-area-inset-bottom));text-align:center}
-footer .big{font-size:clamp(36px,10vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1.02}
-footer p{margin:18px auto 30px;color:rgba(234,244,236,.78);max-width:44ch;line-height:1.6;font-weight:500}
-footer .cta{opacity:1;transform:none;pointer-events:auto;margin-top:0}
-footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
-/* ---------- laptop: separate composition ---------- */
+.grid figcaption{padding:13px 16px;font-family:'Fraunces',Georgia,serif;font-size:16px;color:#f5eedd}
+footer{background:#07130c;color:#f5eedd;padding:11svh 7vw calc(8svh + env(safe-area-inset-bottom));text-align:center}
+footer .big{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(40px,11vw,76px);line-height:1.04}
+footer .big em{font-style:italic;color:#e8c37a}
+footer p{margin:20px auto 32px;color:rgba(245,238,221,.75);max-width:44ch;line-height:1.65;font-weight:500}
+footer .cta{opacity:1;transform:none;pointer-events:auto;margin-bottom:0}
+footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,238,221,.5)}
+/* ---------- laptop: separate poster composition ---------- */
 @media(min-width:900px){
-  .copy{left:7vw;top:26svh;max-width:56vw}
-  h1{font-size:clamp(64px,6.3vw,104px)}
-  .signature{right:6vw;bottom:8svh}
-  .scroll-hint{left:7vw;bottom:8svh}
-  .candle-poster{left:auto;right:9vw;transform:none;width:min(30vw,400px);bottom:9svh}
-  .shadow-blob{left:auto;right:12vw;transform:none;bottom:7.5svh}
-  .b1{left:auto;right:34vw;bottom:52svh}.b2{left:auto;right:38vw;bottom:64svh}
-  .b3{right:8vw;bottom:58svh}.b4{right:4vw;bottom:70svh}.b5{right:3.5vw;bottom:40svh}
+  .giant{font-size:19.5vw;top:13svh;width:150vw}
+  .corner{top:16svh;max-width:22vw;font-size:clamp(17px,1.5vw,22px)}
+  .corner.tl{left:4.5vw}.corner.tr{right:4.5vw}
+  .top-strip{font-size:14px}
+  .candle-poster{width:min(27vw,380px);bottom:12svh}
+  .shadow-blob{width:min(26vw,360px);bottom:10.5svh}
+  .lockup .name{font-size:clamp(44px,4.2vw,64px)}
   .grid{grid-template-columns:repeat(4,1fr);gap:18px}
   .dots{right:2.6vw}
+}
+@media(max-width:899px){
+  .scroll-hint{bottom:calc(15.5svh + env(safe-area-inset-bottom))}
+  .counter{display:none}
+  .corner small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
 </style>
@@ -94,29 +108,35 @@ footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
 <body data-state="0">
 <div id="stage-wrap">
  <section id="stage" aria-label="Morya Melts scents">
-  <div class="wordmark">morya melts.</div>
-  <div class="copy">
-    <h1 id="headline" aria-live="polite"></h1>
-    <p class="sub" id="sub"></p>
-    <p class="biz" id="biz"></p>
-    <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
-  </div>
+  <img class="scene s0" src="assets/scene-botanicals.webp" alt="" aria-hidden="true" />
+  <img class="scene s1" src="assets/scene-lotus.webp" alt="" aria-hidden="true" loading="lazy" />
+  <img class="scene s2" src="assets/scene-seaglass.webp" alt="" aria-hidden="true" loading="lazy" />
+  <img class="scene s3" src="assets/scene-citrus.webp" alt="" aria-hidden="true" loading="lazy" />
+  <img class="scene s4" src="assets/scene-citrus.webp" alt="" aria-hidden="true" loading="lazy" />
+  <div class="wash" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <h1 class="giant" id="headline" aria-live="polite"></h1>
+  <div class="vignette" aria-hidden="true"></div>
   <div class="shadow-blob" aria-hidden="true"></div>
   <img class="candle-poster" id="candle-poster" src="assets/sacred-botanicals-poster.webp" alt="Morya Melts Sacred Botanicals candle" />
   <canvas id="candle-canvas" aria-hidden="true"></canvas>
-  <div class="bubble b1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.9 2.1 2.7 10.6c-.9.4-.9 1.7.1 2l4.8 1.5 1.9 5.8c.3.9 1.5 1.1 2.1.4l2.6-3 4.9 3.6c.8.6 2 .2 2.2-.8l2.3-16.4c.2-1.1-.8-2-1.7-1.6zM8.6 13.2l10-6.3-8.2 7.5-.5 3.4-1.3-4.6z"/></svg></div>
-  <div class="bubble b2" aria-hidden="true"></div>
-  <div class="bubble b3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div>
-  <div class="bubble b4" aria-hidden="true"></div>
-  <div class="bubble b5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+  <div id="leaves" aria-hidden="true"></div>
+  <div class="top-strip">Handmade &nbsp;•&nbsp; Scented &nbsp;•&nbsp; Small-Batch &nbsp;•&nbsp; Candles</div>
+  <p class="corner tl" id="corner-tl"></p>
+  <p class="corner tr" id="corner-tr"></p>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="scroll-hint">Scroll</div>
-  <div class="signature"><b>KAJAL</b><span>Morya Melts.</span></div>
+  <div class="counter" id="counter">01 / 05</div>
+  <div class="lockup">
+    <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <div class="name" id="lockup-name"></div>
+    <div class="tag" id="lockup-tag"></div>
+  </div>
  </section>
 </div>
 
 <section class="products">
-  <h2>Handmade,<br/>ready to glow.</h2>
+  <h2>Handmade,<br/><em>ready to glow.</em></h2>
   <p>Every Morya Melts candle is handmade and hand-poured in small batches by Kajal — budget-friendly, aesthetic, and delivered pan-India.</p>
   <div class="grid">
     <figure><img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond candle" loading="lazy"/><figcaption>Lotus Pond</figcaption></figure>
@@ -131,79 +151,91 @@ footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
 </section>
 
 <footer>
-  <div class="big">What's one new<br/>scent you're lighting?</div>
+  <div class="big">Not just a candle,<br/><em>a glow.</em></div>
   <p>Handmade scented candles, hand-poured in small batches by Kajal. Pan-India delivery — order on WhatsApp.</p>
   <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
-  <div class="fine">morya melts. · @_morya_melts_ · 77249 79101</div>
+  <div class="fine">MORYA MELTS · @_morya_melts_ · 77249 79101</div>
 </footer>
 
 <script>
-
-    /* ===== Ulta-grammar stage: 5 scroll sections, pinned candle (Pepsi/Dialed scrub) ===== */
+    /* ===== Poster stage: 5 scroll posters, pinned candle overlapping giant serif ===== */
     const STATES = [
-      { id:0, lines:["What's one new","scent you're","lighting?"], pink:"Follow", sub:" for more Morya Melts glow.",
-        biz:"Handmade scented candles, hand-poured in small batches by Kajal.",
-        g:['#ffffff','#eef3fe','#d3e1fb'], h:['#2f7bff','#5b9bff','#a8c8ff'], subC:'#1c3d7a', bizC:'rgba(28,61,122,.72)',
-        wm:'#0b0f16', sig:'#2f7bff', sig2:'#5a6b8c', icon:'#3c4a63', waxHex:'#eeddb9', rimHex:'#bcd4ff' },
-      { id:1, lines:["Lotus","Pond","blooms."], pink:"Hand-poured", sub:" in small batches.",
-        biz:"Lotus Pond — one of our handmade scented candles, by Kajal.",
-        g:['#ffffff','#fdf0f4','#f6d3e0'], h:['#b81e5b','#e0558a','#f2a7c3'], subC:'#6d1236', bizC:'rgba(109,18,54,.7)',
-        wm:'#2a0a18', sig:'#b81e5b', sig2:'#8c5a70', icon:'#6d3550', waxHex:'#eeddb9', rimHex:'#e8a7b8' },
-      { id:2, lines:["Sea","Glass","drifts in."], pink:"Budget-friendly,", sub:" aesthetic candles.",
-        biz:"Sea Glass — handmade, hand-poured, delivered pan-India.",
-        g:['#ffffff','#ecf7f4','#c9e9e0'], h:['#067a68','#1fa58d','#7fd1c0'], subC:'#07473d', bizC:'rgba(7,71,61,.7)',
-        wm:'#06231e', sig:'#067a68', sig2:'#527a72', icon:'#2c5a52', waxHex:'#eeddb9', rimHex:'#7fd1c0' },
-      { id:3, lines:["Citrus &","Cinnamon","warms up."], pink:"Order", sub:" on WhatsApp, pan-India delivery.",
-        biz:"Citrus & Cinnamon in our Sacred Amber jar — handmade by Kajal.",
-        g:['#ffffff','#fdf3e7','#f7dcbc'], h:['#c2510a','#e07f2e','#f4b878'], subC:'#6d2c05', bizC:'rgba(109,44,5,.72)',
-        wm:'#2e1503', sig:'#c2510a', sig2:'#8c6a4a', icon:'#6d4a2c', waxHex:'#eeddb9', rimHex:'#f0b868' },
-      { id:4, lines:["Ready to","glow with","Morya?"], pink:"Order", sub:" on WhatsApp — pan-India delivery.",
-        biz:"Handmade scented candles, hand-poured in small batches by Kajal.",
-        g:['#123524','#0e2a1c','#081c12'], h:['#ffffff','#ffe9c4','#f4c97e'], subC:'#eaf4ec', bizC:'rgba(234,244,236,.75)',
-        wm:'#eaf4ec', sig:'#f4c97e', sig2:'rgba(234,244,236,.7)', icon:'#eaf4ec', waxHex:'#eeddb9', rimHex:'#f4c97e' }
+      { id:0, lines:["Sacred","Botanicals"], name:"Sacred Botanicals", tag:"Glow in the deep forest",
+        tl:"As you light it,<br/>the room leaves<br/>the ordinary behind", tlS:"Hand-poured in small batches",
+        tr:"Not just a candle,<br/>a glow", trS:"By Kajal",
+        wash:'rgba(5,28,16,.30)', glow:'rgba(255,196,96,.20)', accent:'#e8c37a', leaf:'#c98f2e', leaf2:'#6d4a10',
+        waxHex:'#eeddb9', rimHex:'#e8c37a' },
+      { id:1, lines:["Lotus","Pond"], name:"Lotus Pond", tag:"Blooms at dusk",
+        tl:"Petals on still water,<br/>poured by hand", tlS:"Small batches only",
+        tr:"Not just a candle,<br/>a quiet statement", trS:"Handmade by Kajal",
+        wash:'rgba(46,6,30,.30)', glow:'rgba(255,150,190,.20)', accent:'#f2a7c3', leaf:'#e58bb0', leaf2:'#8e2a55',
+        waxHex:'#eeddb9', rimHex:'#e8a7b8' },
+      { id:2, lines:["Sea","Glass"], name:"Sea Glass", tag:"Drifts in with the tide",
+        tl:"Salt air and pine,<br/>held in glass", tlS:"Hand-poured in small batches",
+        tr:"Budget-friendly,<br/>aesthetic always", trS:"Delivered pan-India",
+        wash:'rgba(3,34,36,.30)', glow:'rgba(120,230,205,.18)', accent:'#7fd1c0', leaf:'#3fae97', leaf2:'#0d4f42',
+        waxHex:'#eeddb9', rimHex:'#7fd1c0' },
+      { id:3, lines:["Citrus","Cinnamon"], name:"Citrus & Cinnamon", tag:"Warms the whole room",
+        tl:"Orange peel and bark,<br/>lit slowly", tlS:"Handmade by Kajal",
+        tr:"Not just a candle,<br/>a warm statement", trS:"Order on WhatsApp",
+        wash:'rgba(52,18,2,.28)', glow:'rgba(255,160,70,.24)', accent:'#f4b878', leaf:'#e07f2e', leaf2:'#7a3405',
+        waxHex:'#eeddb9', rimHex:'#f0b868' },
+      { id:4, lines:["Sacred","Amber"], name:"Sacred Amber", tag:"Order on WhatsApp · Pan-India",
+        tl:"The last light<br/>of the forest", tlS:"Hand-poured in small batches",
+        tr:"Ready to glow<br/>with Morya?", trS:"By Kajal",
+        wash:'rgba(48,4,8,.34)', glow:'rgba(255,120,80,.24)', accent:'#ffb37a', leaf:'#d95f2e', leaf2:'#6e1503',
+        waxHex:'#eeddb9', rimHex:'#ffb37a' }
     ];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stageWrap = document.getElementById('stage-wrap');
     const headlineEl = document.getElementById('headline');
-    const subEl = document.getElementById('sub');
-    const bizEl = document.getElementById('biz');
     const candleCanvas = document.getElementById('candle-canvas');
     const candlePoster = document.getElementById('candle-poster');
     const dots = [...document.querySelectorAll('.dots i')];
-    const bubbles = [...document.querySelectorAll('.bubble')];
+    const scenes = [...document.querySelectorAll('.scene')];
+    const tlEl = document.getElementById('corner-tl'), trEl = document.getElementById('corner-tr');
+    const nameEl = document.getElementById('lockup-name'), tagEl = document.getElementById('lockup-tag');
+    const counterEl = document.getElementById('counter');
     let THREE = null, activeStateIdx = 0, morphToken = 0;
     const clockStart = performance.now();
     let smoothStageProgress = 0;
     function smoothstep(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
     function checkWebGLVisibility(){ renderActive = stageWrap.getBoundingClientRect().bottom > 0; }
 
+    /* falling leaves / petals, colour follows the poster */
+    const leafBox = document.getElementById('leaves');
+    const leaves = [];
+    if (!reducedMotion) for (let i=0;i<16;i++){
+      const el = document.createElement('div');
+      const back = i < 6;
+      el.className = 'leaf' + (back ? ' back' : '');
+      const s = back ? 14+Math.random()*16 : 18+Math.random()*26;
+      el.style.width = s+'px'; el.style.height = (s*.72)+'px';
+      el.style.left = (Math.random()*96)+'vw';
+      leafBox.appendChild(el);
+      leaves.push({el, x:Math.random(), y:Math.random(), speed:.028+Math.random()*.05,
+        sway:1.2+Math.random()*2.2, phase:Math.random()*6.28, rot:Math.random()*360, spin:(Math.random()-.5)*90});
+    }
+
     function renderCopy(s, animate){
-      const tok = ++morphToken;
+      ++morphToken;
       headlineEl.innerHTML = s.lines.map(l=>`<span class="mask"><span class="line">${l}</span></span>`).join('');
-      subEl.innerHTML = `<span class="pink">${s.pink}</span>${s.sub}`;
-      bizEl.textContent = s.biz;
+      tlEl.innerHTML = s.tl + `<small>${s.tlS}</small>`;
+      trEl.innerHTML = s.tr + `<small>${s.trS}</small>`;
+      nameEl.textContent = s.name; tagEl.textContent = s.tag;
+      counterEl.textContent = '0'+(s.id+1)+' / 05';
+      const r = document.documentElement.style;
+      r.setProperty('--wash',s.wash); r.setProperty('--glow',s.glow);
+      r.setProperty('--accent',s.accent); r.setProperty('--leaf',s.leaf); r.setProperty('--leaf2',s.leaf2);
       if (animate && !reducedMotion){
         headlineEl.querySelectorAll('.line').forEach((el,i)=>{
-          el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],
-            {duration:820, delay:i*90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+          el.animate([{transform:'translateY(112%)'},{transform:'translateY(0)'}],
+            {duration:950, delay:i*110, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
         });
-        [subEl,bizEl].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
-          {duration:640, delay:260+i*90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+        [tlEl,trEl,nameEl,tagEl].forEach((el,i)=>el.animate(
+          [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+          {duration:700, delay:300+i*90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
       }
-      return tok;
-    }
-    const hexRgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-    const mix = (a,b,t)=>{const A=hexRgb(a),B=hexRgb(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`;};
-    function applyTheme(p){ /* p: 0..4 continuous — ground + headline gradient lerp between sections */
-      const i = Math.min(3, Math.floor(p)), t = Math.min(1, Math.max(0, p-i));
-      const A = STATES[i], B = STATES[i+1], r = document.documentElement.style;
-      const ease = t*t*(3-2*t);
-      r.setProperty('--g1', mix(A.g[0],B.g[0],ease)); r.setProperty('--g2', mix(A.g[1],B.g[1],ease)); r.setProperty('--g3', mix(A.g[2],B.g[2],ease));
-      r.setProperty('--h1', mix(A.h[0],B.h[0],ease)); r.setProperty('--h2', mix(A.h[1],B.h[1],ease)); r.setProperty('--h3', mix(A.h[2],B.h[2],ease));
-      const S = ease < .5 ? A : B;
-      r.setProperty('--sub',S.subC); r.setProperty('--biz',S.bizC); r.setProperty('--wm',S.wm);
-      r.setProperty('--sig',S.sig); r.setProperty('--sig2',S.sig2); r.setProperty('--icon',S.icon);
-      r.setProperty('--dot-on',S.h[0]);
     }
     function setState(idx, animate=true){
       if (idx === activeStateIdx && animate) return;
@@ -212,34 +244,33 @@ footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
       dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
       renderCopy(STATES[idx], animate);
       if (typeof syncJarAppearance === 'function' && THREE) syncJarAppearance(STATES[idx]);
-      if (idx >= 3) candlePoster.src = 'assets/sacred-amber-poster.webp';
-      else candlePoster.src = 'assets/sacred-botanicals-poster.webp';
+      candlePoster.src = idx >= 3 ? 'assets/sacred-amber-poster.webp' : 'assets/sacred-botanicals-poster.webp';
     }
-    renderCopy(STATES[0], true); applyTheme(0);
+    renderCopy(STATES[0], true);
 
-    /* candle pose per section (screen-space targets, lerped in tick) */
+    /* candle pose: centre, overlapping giant type, gentle poster tilt per section */
     function updateCandlePose(p, elapsed, lerpF){
       if (!glReady) return;
+      p = Math.max(0, Math.min(4, p));
       const mob = innerWidth < 768;
       const vFOV = THREE.MathUtils.degToRad(camera.fov);
       const visH = 2*Math.tan(vFOV/2)*camera.position.z, visW = visH*camera.aspect;
-      const base = mob ? Math.min(.72, visW*.40) : Math.min(1.05, visW*.185);
-      /* keyframes [x(frac visW), y(frac visH from centre), scaleMul, tiltZ] per section */
+      const base = mob ? Math.min(.88, visW*.47) : Math.min(1.3, visW*.205);
       const K = mob
-        ? [[0,-.30,1.02,-.05],[ -.10,-.28,.94,.07],[.10,-.28,.94,-.08],[-.08,-.27,.96,.06],[0,-.26,1.04,-.04]]
-        : [[.24,-.20,1.05,-.05],[.20,-.16,.97,.07],[.27,-.16,.97,-.08],[.21,-.15,.99,.06],[.24,-.14,1.08,-.04]];
+        ? [[0,-.115,1.0,-.045],[-.07,-.10,.95,.06],[.07,-.10,.95,-.07],[-.05,-.095,.98,.05],[0,-.09,1.05,-.035]]
+        : [[0,-.085,1.0,-.04],[-.09,-.07,.95,.06],[.09,-.07,.95,-.07],[-.06,-.065,.98,.05],[0,-.055,1.06,-.03]];
       const i = Math.min(3, Math.floor(p)), t = Math.min(1, Math.max(0, p-i));
       const e = t*t*(3-2*t), A=K[i], B=K[i+1], L=(a,b)=>a+(b-a)*e;
-      const bob = reducedMotion ? 0 : Math.sin(elapsed*1.25)*.022;
+      const bob = reducedMotion ? 0 : Math.sin(elapsed*1.15)*.018;
       const tx = L(A[0],B[0])*visW, ty = camera.position.y + L(A[1],B[1])*visH + bob;
       candleGroup.position.x += (tx-candleGroup.position.x)*lerpF;
       candleGroup.position.y += (ty-candleGroup.position.y)*lerpF;
       const s = base*L(A[2],B[2]), cs = candleGroup.scale.x + (s-candleGroup.scale.x)*lerpF;
       candleGroup.scale.set(cs,cs,cs);
-      const spin = p*Math.PI*1.5; /* gentle Pepsi turn across sections, label back at stops */
+      const spin = p*Math.PI*1.5;
       candleGroup.rotation.y += (spin-candleGroup.rotation.y)*lerpF;
       candleGroup.rotation.z += (L(A[3],B[3])-candleGroup.rotation.z)*lerpF;
-      candleGroup.rotation.x += (.14-candleGroup.rotation.x)*lerpF;
+      candleGroup.rotation.x += (.13-candleGroup.rotation.x)*lerpF;
       const cf = Math.min(1, lerpF*1.35);
       currentWaxColor.lerp(targetWaxColor, cf); currentRimColor.lerp(targetRimColor, cf);
       waxMat.color.copy(currentWaxColor); glassRimLight.color.copy(currentRimColor);
@@ -261,15 +292,21 @@ footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
       rawP = computeP();
       smoothP += (rawP-smoothP) * (reducedMotion ? 1 : 1-Math.pow(.0018, dt/1000));
       if (Math.abs(rawP-smoothP) < .0004) smoothP = rawP;
-      smoothStageProgress = smoothP/4;
-      applyTheme(smoothP);
+      smoothStageProgress = smoothP;
       const idx = Math.max(0, Math.min(4, Math.round(smoothP)));
       if (idx !== activeStateIdx) setState(idx);
+      /* scene crossfade + slow push-in per poster */
+      scenes.forEach((sc,i)=>{
+        const d = Math.abs(smoothP - i);
+        sc.style.opacity = Math.max(0, 1 - d).toFixed(3);
+        const local = Math.max(-1, Math.min(1, smoothP - i));
+        sc.style.transform = `translateY(${local*-2.2}%) scale(${1.06 - Math.max(0,1-d)*.045})`;
+      });
       const elapsed = (now-clockStart)/1000;
-      if (!reducedMotion) bubbles.forEach((b,i)=>{
-        const f = Math.sin(elapsed*(.7+i*.13)+i*1.7)*9;
-        const px = (smoothP - Math.floor(smoothP)) * (i%2 ? -14 : 14);
-        b.style.transform = `translate(${px}px,${f - smoothP*6*(i%3+1)}px)`;
+      if (!reducedMotion) leaves.forEach(l=>{
+        l.y += l.speed * dt/1000; if (l.y > 1.12) { l.y = -.08; l.x = Math.random(); }
+        const swayX = Math.sin(elapsed*l.sway + l.phase) * 34;
+        l.el.style.transform = `translate(${swayX}px, ${l.y*112}svh) rotate(${l.rot + elapsed*l.spin}deg)`;
       });
       checkWebGLVisibility();
       if (glReady && renderActive){
