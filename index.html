@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Morya Melts — Sacred Botanicals</title>
-<meta name="description" content="Morya Melts by Kajal — handmade scented candles, hand-poured in small batches. Pan-India delivery, order on WhatsApp." />
+<meta name="description" content="Morya Melts by Kajal — handmade scented candles, hand-poured by Kajal. Pan-India delivery, order on WhatsApp." />
 <meta name="theme-color" content="#0a1f14" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,9 +45,9 @@ a{color:inherit}
   box-shadow:inset 0 0 6px rgba(0,0,0,.35)}
 .leaf.back{z-index:4;filter:blur(1.6px);opacity:.65}
 /* poster microcopy frame */
-.top-strip{position:absolute;z-index:20;top:max(18px,3.2svh);left:0;right:0;text-align:center;
+.top-strip{position:absolute;z-index:20;top:calc(74px + env(safe-area-inset-top));left:0;right:0;text-align:center;
   font-family:'Fraunces',Georgia,serif;font-size:12.5px;letter-spacing:.14em;color:rgba(253,246,227,.92);text-shadow:0 2px 12px rgba(0,0,0,.8)}
-.corner{position:absolute;z-index:20;top:8.5svh;max-width:38vw;font-family:'Fraunces',Georgia,serif;font-style:italic;
+.corner{position:absolute;z-index:20;top:16svh;max-width:38vw;font-family:'Fraunces',Georgia,serif;font-style:italic;
   font-size:clamp(14px,4vw,19px);line-height:1.35;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 .corner.tl{left:6vw;text-align:left}
 .corner.tr{right:6vw;text-align:right}
@@ -145,8 +145,41 @@ footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,
   .grid a,.grid a:active,.products .cta:active{transform:none}
 }
 </style>
+<link rel="stylesheet" href="assets/shared.css" />
 </head>
 <body data-state="0">
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Morya Melts home">MORYA <span>MELTS</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="index.html#scents">Scents</a><a href="index.html#story">Our story</a><a href="index.html#faq">FAQ</a>
+  </nav>
+  <div class="nav-spacer"></div>
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fdf6e3" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search-input" type="search" placeholder="Search candles" aria-label="Search candles" />
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <button class="icon-btn search-toggle" id="search-toggle" aria-label="Search candles">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button class="icon-btn" id="bag-btn" aria-label="Open bag">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+    <span class="bag-count" id="bag-count" style="display:none">0</span>
+  </button>
+  <a class="explore-btn" href="catalogue.html">Explore</a>
+</header>
+<div class="search-bar-mobile" id="search-bar-mobile">
+  <input id="search-input-mobile" type="search" placeholder="Search candles — try lotus, rose, amber" aria-label="Search candles" />
+  <div class="search-results" id="search-results-mobile"></div>
+</div>
+<div class="bag-scrim" id="bag-scrim"></div>
+<aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag">
+  <div class="bag-head"><h2>Your bag</h2><button class="bag-close" id="bag-close" aria-label="Close bag">✕</button></div>
+  <div class="bag-items" id="bag-items"></div>
+  <a class="bag-checkout" id="bag-checkout" href="https://wa.me/917724979101" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <p class="bag-note">Checkout happens on WhatsApp — Kajal confirms your order there. Pan-India delivery.</p>
+</aside>
+
 <div id="stage-wrap">
  <section id="stage" aria-label="Morya Melts scents">
   <img class="scene s0" src="assets/scene-botanicals.webp" alt="" aria-hidden="true" />
@@ -162,7 +195,7 @@ footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,
   <img class="candle-poster" id="candle-poster" src="assets/sacred-botanicals-poster.webp" alt="Morya Melts Sacred Botanicals candle" />
   <canvas id="candle-canvas" aria-hidden="true"></canvas>
   <div id="leaves" aria-hidden="true"></div>
-  <div class="top-strip">Handmade &nbsp;•&nbsp; Scented &nbsp;•&nbsp; Small-Batch &nbsp;•&nbsp; Candles</div>
+  <div class="top-strip">Handmade &nbsp;•&nbsp; Scented &nbsp;•&nbsp; Candles</div>
   <p class="corner tl" id="corner-tl"></p>
   <p class="corner tr" id="corner-tr"></p>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -176,56 +209,124 @@ footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,
  </section>
 </div>
 
-<section class="products">
-  <div class="wrap">
-    <p class="eyebrow rv">The collection</p>
-    <h2 class="rv">Handmade.<br/><em>Ready to glow.</em></h2>
-    <p class="sub rv">Every Morya Melts candle is handmade and hand-poured in small batches by Kajal — budget-friendly, aesthetic, and delivered pan-India.</p>
-    <div class="facts rv">
-      <div><b>Handmade</b>scented candles</div>
-      <div><b>Small batches</b>hand-poured by Kajal</div>
-      <div><b>Pan-India</b>delivery, order on WhatsApp</div>
-    </div>
-  </div>
-  <div class="grid">
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20Lotus%20Pond" target="_blank" rel="noopener"><img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond candle" loading="lazy"/><div class="name">Lotus Pond</div><p class="line">Hand-poured in small batches.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20Sea%20Glass" target="_blank" rel="noopener"><img src="assets/p2-sea-glass.jpg" alt="Sea Glass candle" loading="lazy"/><div class="name">Sea Glass</div><p class="line">Budget-friendly, aesthetic always.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20Citrus%20%26%20Cinnamon" target="_blank" rel="noopener"><img src="assets/p3-citrus-cinnamon.jpg" alt="Citrus and Cinnamon candle" loading="lazy"/><div class="name">Citrus &amp; Cinnamon</div><p class="line">Handmade by Kajal.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20Sacred%20Botanicals" target="_blank" rel="noopener"><img src="assets/p4-rose.jpg" alt="Morya Melts candle" loading="lazy"/><div class="name">Sacred Botanicals</div><p class="line">Handmade scented candles.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener"><img src="assets/p5-tulip-bouquet.jpg" alt="Morya Melts candle" loading="lazy"/><div class="name">Handmade by Kajal</div><p class="line">Every candle, poured by hand.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener"><img src="assets/p6-bear-dessert.jpg" alt="Morya Melts candle" loading="lazy"/><div class="name">Small batches</div><p class="line">Hand-poured, never mass-made.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener"><img src="assets/p7-floral-urli.jpg" alt="Morya Melts candle" loading="lazy"/><div class="name">Pan-India delivery</div><p class="line">Delivered anywhere in India.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-    <a class="rv" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener"><img src="assets/p8-floral-car.jpg" alt="Morya Melts candle" loading="lazy"/><div class="name">Order on WhatsApp</div><p class="line">One message and it is yours.</p><div class="order">Order on WhatsApp &rsaquo;</div></a>
-  </div>
-  <p class="hint">Swipe to see all eight &rsaquo;</p>
-  <div class="cta-row rv">
-    <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
-    <p class="cta-note">Pan-India delivery · 77249 79101</p>
-  </div>
-</section>
+<script src="assets/shared.js"></script>
+<main class="home">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
 
-<footer>
-  <div class="big">Not just a candle,<br/><em>a glow.</em></div>
-  <p>Handmade scented candles, hand-poured in small batches by Kajal. Pan-India delivery — order on WhatsApp.</p>
-  <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
-  <div class="fine">MORYA MELTS · @_morya_melts_ · 77249 79101</div>
+  <section class="section statement">
+    <p class="script-eyebrow rv2">handmade, by Kajal</p>
+    <h2 class="rv2">Candles that make a room feel loved.</h2>
+    <p class="rv2">Every Morya Melts candle is handmade and hand-poured by Kajal — budget-friendly, aesthetic, and delivered pan-India. Pick a scent, light it, glow.</p>
+    <a class="btn rv2" href="catalogue.html">Explore the catalogue</a>
+  </section>
+
+  <section class="section" id="scents">
+    <div class="sec-head rv2"><h2>The scents</h2><a href="catalogue.html">View all ›</a></div>
+    <div id="scent-index"></div>
+  </section>
+
+  <section class="section story" id="story">
+    <img class="rv2" src="assets/created-sacred-botanicals.webp" alt="Morya Melts Sacred Botanicals candle, created image" loading="lazy" />
+    <div>
+      <p class="script-eyebrow rv2">our story</p>
+      <h2 class="rv2">Poured by hand,<br/>lit with love.</h2>
+      <p class="rv2">Morya Melts is Kajal's handmade candle studio. Each candle is poured by hand, decorated petal by petal, and made to be both budget-friendly and beautiful enough to gift.</p>
+      <p class="rv2">From a lotus pond in wax to a tiny floral car, every piece is made to order and delivered anywhere in India — ordering is one WhatsApp message away.</p>
+      <a class="btn rv2" href="catalogue.html">See what Kajal makes</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="quiz rv2">
+      <p class="script-eyebrow">find your scent</p>
+      <h2>What mood are<br/>you lighting?</h2>
+      <p>Tap a mood and we will point you to the candle that matches it.</p>
+      <div class="moods">
+        <button class="mood" data-pick="lotus-pond" data-why="Still water, soft petals — calm you can light.">Calm</button>
+        <button class="mood" data-pick="sea-glass" data-why="Salt air and open windows, wherever you are.">Fresh</button>
+        <button class="mood" data-pick="citrus-cinnamon" data-why="Orange peel, bark and a room that hugs back.">Warm</button>
+        <button class="mood" data-pick="sacred-botanicals" data-why="Deep forest green and a slow, sacred glow.">Grounded</button>
+        <button class="mood" data-pick="rose" data-why="Roses that never wilt, for someone you love.">Romantic</button>
+        <button class="mood" data-pick="bear" data-why="A little joy, shaped like a bear.">Playful</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="pick"></div>
+        <p class="why"></p>
+        <div class="row">
+          <a class="btn light quiz-explore" href="catalogue.html">Explore it</a>
+          <a class="btn quiz-wa" href="https://wa.me/917724979101" target="_blank" rel="noopener" style="background:#1faa55;color:#fff">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head rv2"><h2>How ordering works</h2></div>
+    <div class="steps">
+      <div class="step rv2"><div class="no">01</div><h3>Explore &amp; add to bag</h3><p>Browse the catalogue, tap Add to bag on the candles you love, or search by name.</p></div>
+      <div class="step rv2"><div class="no">02</div><h3>Order on WhatsApp</h3><p>Your bag becomes one WhatsApp message. Kajal confirms your order personally.</p></div>
+      <div class="step rv2"><div class="no">03</div><h3>Delivered pan-India</h3><p>Handmade to order and delivered anywhere in India, ready to light or gift.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="sec-head rv2"><h2>Questions</h2></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">How do I order?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Add candles to your bag in the catalogue, or tap Order on WhatsApp on any candle. Your order opens as a WhatsApp message to Kajal, who confirms it with you directly.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Do you deliver across India?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — Morya Melts delivers pan-India. Share your address on WhatsApp when you order and Kajal will take it from there.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Are the candles really handmade?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes. Every candle is handmade and hand-poured by Kajal, decorated by hand — which is why no two pieces are ever exactly alike.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I gift a candle?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Of course — the floral, rose and tulip candles are made for gifting. Tell Kajal on WhatsApp and she will help you pick.</p></div></div>
+    <p class="rv2" style="margin-top:28px;color:var(--mut)">Still curious? <a href="https://wa.me/917724979101" target="_blank" rel="noopener" style="color:#128a43;font-weight:800">Ask Kajal on WhatsApp ›</a></p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="final-cta rv2">
+      <h2>Not just a candle,<br/><em>a glow.</em></h2>
+      <p>Handmade scented candles by Kajal, delivered pan-India.</p>
+      <a class="btn light" href="catalogue.html">Explore the catalogue</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><h4>Morya Melts</h4><p>Handmade scented candles by Kajal. Budget-friendly, aesthetic, delivered pan-India.</p></div>
+    <div><h4>Scents</h4><div id="foot-scents"></div></div>
+    <div><h4>Explore</h4><a href="catalogue.html">Catalogue</a><a href="index.html#scents">The scents</a><a href="index.html#story">Our story</a><a href="index.html#faq">FAQ</a></div>
+    <div><h4>Order</h4><a href="https://wa.me/917724979101" target="_blank" rel="noopener">WhatsApp · 77249 79101</a><a href="https://instagram.com/_morya_melts_" target="_blank" rel="noopener">@_morya_melts_</a></div>
+  </div>
+  <div class="giant-foot" aria-hidden="true">MORYA MELTS</div>
 </footer>
+<script>
+  /* marquee: scent names + oval created images, duplicated for loop */
+  const mq=document.getElementById('marquee-track');
+  const mqHTML=PRODUCTS.slice(0,5).map(p=>`<span>${p.name}</span><img src="${p.img}" alt="" loading="lazy"/>`).join('');
+  mq.innerHTML=mqHTML+mqHTML;
+  /* scent index 01-05 */
+  document.getElementById('scent-index').innerHTML=PRODUCTS.slice(0,5).map((p,i)=>
+    `<a class="scent-row rv2" href="catalogue.html#${p.id}" style="--tint:${p.tint}" onmouseover="this.style.background='${p.tint}'" onmouseout="this.style.background='transparent'">
+      <span class="no">0${i+1}</span><span class="nm">${p.name}</span><span class="ds">${p.line}</span><span class="arr">›</span></a>`).join('');
+  document.getElementById('foot-scents').innerHTML=PRODUCTS.slice(0,5).map(p=>`<a href="catalogue.html#${p.id}">${p.name}</a>`).join('');
+</script>
+
 
 <script>
     /* ===== Poster stage: 5 scroll posters, pinned candle overlapping giant serif ===== */
     const STATES = [
       { id:0, lines:["Sacred","Botanicals"], name:"Sacred Botanicals", tag:"Glow in the deep forest",
-        tl:"As you light it,<br/>the room leaves<br/>the ordinary behind", tlS:"Hand-poured in small batches",
+        tl:"As you light it,<br/>the room leaves<br/>the ordinary behind", tlS:"Handmade by Kajal",
         tr:"Not just a candle,<br/>a glow", trS:"By Kajal",
         wash:'rgba(5,28,16,.30)', glow:'rgba(255,196,96,.20)', accent:'#e8c37a', leaf:'#c98f2e', leaf2:'#6d4a10',
         waxHex:'#eeddb9', rimHex:'#e8c37a' },
       { id:1, lines:["Lotus","Pond"], name:"Lotus Pond", tag:"Blooms at dusk",
-        tl:"Petals on still water,<br/>poured by hand", tlS:"Small batches only",
+        tl:"Petals on still water,<br/>poured by hand", tlS:"Handmade by Kajal",
         tr:"Not just a candle,<br/>a quiet statement", trS:"Handmade by Kajal",
         wash:'rgba(46,6,30,.30)', glow:'rgba(255,150,190,.20)', accent:'#f2a7c3', leaf:'#e58bb0', leaf2:'#8e2a55',
         waxHex:'#eeddb9', rimHex:'#e8a7b8' },
       { id:2, lines:["Sea","Glass"], name:"Sea Glass", tag:"Drifts in with the tide",
-        tl:"Salt air and pine,<br/>held in glass", tlS:"Hand-poured in small batches",
+        tl:"Salt air and pine,<br/>held in glass", tlS:"Handmade by Kajal",
         tr:"Budget-friendly,<br/>aesthetic always", trS:"Delivered pan-India",
         wash:'rgba(3,34,36,.30)', glow:'rgba(120,230,205,.18)', accent:'#7fd1c0', leaf:'#3fae97', leaf2:'#0d4f42',
         waxHex:'#eeddb9', rimHex:'#7fd1c0' },
@@ -235,7 +336,7 @@ footer .fine{margin-top:46px;font-size:13px;letter-spacing:.08em;color:rgba(245,
         wash:'rgba(52,18,2,.28)', glow:'rgba(255,160,70,.24)', accent:'#f4b878', leaf:'#e07f2e', leaf2:'#7a3405',
         waxHex:'#eeddb9', rimHex:'#f0b868' },
       { id:4, lines:["Sacred","Amber"], name:"Sacred Amber", tag:"Order on WhatsApp · Pan-India",
-        tl:"The last light<br/>of the forest", tlS:"Hand-poured in small batches",
+        tl:"The last light<br/>of the forest", tlS:"Handmade by Kajal",
         tr:"Ready to glow<br/>with Morya?", trS:"By Kajal",
         wash:'rgba(48,4,8,.34)', glow:'rgba(255,120,80,.24)', accent:'#ffb37a', leaf:'#d95f2e', leaf2:'#6e1503',
         waxHex:'#eeddb9', rimHex:'#ffb37a' }

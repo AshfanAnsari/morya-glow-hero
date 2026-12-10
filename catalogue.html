@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Catalogue — Morya Melts</title>
+<meta name="description" content="Morya Melts catalogue — handmade scented candles by Kajal. Pan-India delivery, order on WhatsApp."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/shared.css"/>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden}</style>
+</head>
+<body class="cat-page">
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Morya Melts home">MORYA <span>MELTS</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="index.html#scents">Scents</a><a href="index.html#story">Our story</a><a href="index.html#faq">FAQ</a>
+  </nav>
+  <div class="nav-spacer"></div>
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fdf6e3" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search-input" type="search" placeholder="Search candles" aria-label="Search candles" />
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <button class="icon-btn search-toggle" id="search-toggle" aria-label="Search candles">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button class="icon-btn" id="bag-btn" aria-label="Open bag">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+    <span class="bag-count" id="bag-count" style="display:none">0</span>
+  </button>
+  <a class="explore-btn active" href="catalogue.html">Explore</a>
+</header>
+<div class="search-bar-mobile" id="search-bar-mobile">
+  <input id="search-input-mobile" type="search" placeholder="Search candles — try lotus, rose, amber" aria-label="Search candles" />
+  <div class="search-results" id="search-results-mobile"></div>
+</div>
+<div class="bag-scrim" id="bag-scrim"></div>
+<aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag">
+  <div class="bag-head"><h2>Your bag</h2><button class="bag-close" id="bag-close" aria-label="Close bag">✕</button></div>
+  <div class="bag-items" id="bag-items"></div>
+  <a class="bag-checkout" id="bag-checkout" href="https://wa.me/917724979101" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <p class="bag-note">Checkout happens on WhatsApp — Kajal confirms your order there. Pan-India delivery.</p>
+</aside>
+
+<main>
+ <section class="cat-hero">
+  <p class="script-eyebrow">the catalogue</p>
+  <h1>Every candle,<br/>ready to glow.</h1>
+  <p>Handmade scented candles by Kajal — budget-friendly, aesthetic, delivered pan-India. Add to your bag, then order on WhatsApp.</p>
+  <div class="cat-search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#211a12" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="cat-filter" type="search" placeholder="Search the catalogue" aria-label="Search the catalogue"/>
+  </div>
+ </section>
+ <section class="cat-grid" id="cat-grid" aria-label="Candle catalogue"></section>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><h4>Morya Melts</h4><p>Handmade scented candles by Kajal. Budget-friendly, aesthetic, delivered pan-India.</p></div>
+    <div><h4>Scents</h4><div id="foot-scents"></div></div>
+    <div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#scents">The scents</a><a href="index.html#story">Our story</a><a href="index.html#faq">FAQ</a></div>
+    <div><h4>Order</h4><a href="https://wa.me/917724979101" target="_blank" rel="noopener">WhatsApp · 77249 79101</a><a href="https://instagram.com/_morya_melts_" target="_blank" rel="noopener">@_morya_melts_</a></div>
+  </div>
+  <div class="giant-foot" aria-hidden="true">MORYA MELTS</div>
+</footer>
+<script src="assets/shared.js"></script>
+<script>
+  const grid=document.getElementById('cat-grid'),filter=document.getElementById('cat-filter');
+  function render(q=''){
+    const hits=PRODUCTS.filter(p=>(p.name+' '+p.line).toLowerCase().includes(q.trim().toLowerCase()));
+    grid.innerHTML=hits.length?hits.map(p=>`
+      <article class="cat-card" id="${p.id}">
+        <img src="${p.img}" alt="${p.name} candle" loading="lazy"/>
+        <h3>${p.name}</h3><p>${p.line}</p>
+        <div class="cat-actions">
+          <button class="add-btn" data-add="${p.id}">Add to bag</button>
+          <a class="order-link" href="https://wa.me/917724979101?text=${encodeURIComponent('Hi Morya Melts, I want to order '+p.name)}" target="_blank" rel="noopener">Order on WhatsApp ›</a>
+        </div>
+      </article>`).join('')
+      :'<p class="cat-empty">No candle by that name yet.<br/>Try “lotus”, “rose” or “amber”.</p>';
+    grid.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addToBag(b.dataset.add,b));
+  }
+  const q0=new URLSearchParams(location.search).get('q')||'';
+  filter.value=q0;render(q0);
+  filter.addEventListener('input',()=>render(filter.value));
+  document.getElementById('foot-scents').innerHTML=PRODUCTS.slice(0,5).map(p=>`<a href="catalogue.html#${p.id}">${p.name}</a>`).join('');
+  if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView(),60);}
+</script>
+</body></html>
