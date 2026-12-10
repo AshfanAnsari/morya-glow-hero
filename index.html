@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Morya Melts — What's one new scent you're lighting?</title>
+<meta name="description" content="Morya Melts by Kajal — handmade scented candles, hand-poured in small batches. Pan-India delivery, order on WhatsApp." />
+<meta name="theme-color" content="#dfe9fb" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;color:#101828;overflow-x:hidden;background:#e8effc}
+a{color:inherit}
+/* ---------- pinned Pepsi-style stage ---------- */
+#stage-wrap{height:560vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:linear-gradient(115deg,var(--g1,#ffffff) 0%,var(--g2,#eef3fe) 42%,var(--g3,#d7e4fb) 100%)}
+.wordmark{position:absolute;top:max(22px,4.5svh);left:0;right:0;text-align:center;z-index:30;
+  font-weight:800;font-size:clamp(17px,2vw,21px);letter-spacing:-.02em;color:var(--wm,#0b0f16);transition:color .6s}
+.copy{position:absolute;z-index:20;left:7vw;top:21svh;max-width:88vw}
+h1{font-weight:900;letter-spacing:-.035em;line-height:.98;font-size:clamp(40px,10.4vw,80px);
+  background:linear-gradient(180deg,var(--h1,#2f7bff) 0%,var(--h2,#5b9bff) 52%,var(--h3,#a8c8ff) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line{display:block;will-change:transform;white-space:nowrap}
+.sub{margin-top:26px;font-size:clamp(16px,4.4vw,21px);font-weight:600;color:var(--sub,#1c3d7a);transition:color .6s}
+.sub .pink{color:#ef8fb5}
+.biz{margin-top:12px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:var(--biz,rgba(28,61,122,.72));max-width:34ch;line-height:1.5;transition:color .6s}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:15px 26px;border-radius:999px;
+  background:#1faa55;color:#fff;font-weight:700;font-size:16px;text-decoration:none;min-height:52px;
+  box-shadow:0 14px 34px rgba(31,170,85,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .5s}
+body[data-state="4"] .cta{opacity:1;transform:none;pointer-events:auto}
+.signature{position:absolute;z-index:20;right:7vw;bottom:6.5svh;text-align:left;font-style:italic;transition:color .6s}
+.signature b{display:block;font-size:clamp(19px,5vw,24px);font-weight:700;letter-spacing:.06em;color:var(--sig,#2f7bff)}
+.signature span{font-size:clamp(14px,3.8vw,17px);color:var(--sig2,#5a6b8c)}
+.scroll-hint{position:absolute;z-index:20;left:7vw;bottom:6.5svh;font-size:12px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--biz,rgba(28,61,122,.6));transition:opacity .4s,color .6s}
+body:not([data-state="0"]) .scroll-hint{opacity:0}
+.dots{position:absolute;z-index:20;right:7vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--dot,rgba(47,123,255,.28));transition:all .4s}
+.dots i.on{background:var(--dot-on,#2f7bff);transform:scale(1.5)}
+#candle-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:10;opacity:0;transition:opacity .8s;pointer-events:none}
+#candle-canvas.is-ready{opacity:1}
+.candle-poster{position:absolute;z-index:9;left:50%;bottom:4svh;transform:translateX(-50%);width:min(62vw,340px);
+  filter:drop-shadow(0 34px 30px rgba(40,60,120,.28));transition:opacity .8s}
+.candle-poster.is-hidden{opacity:0}
+.shadow-blob{position:absolute;z-index:8;left:50%;bottom:3.2svh;transform:translateX(-50%);width:min(52vw,300px);height:34px;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(45,70,140,.30),transparent 68%);filter:blur(6px)}
+/* glass bubbles (CSS glass; library liquid-glass-js is for DOM refraction panels — heavier than these orbs need) */
+.bubble{position:absolute;z-index:15;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.34) 42%,rgba(170,200,255,.20) 72%,rgba(140,175,245,.30));
+  border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 -10px 18px rgba(120,160,240,.28),inset 0 8px 14px rgba(255,255,255,.8),0 16px 30px rgba(70,105,190,.16);
+  backdrop-filter:blur(2px);will-change:transform}
+.bubble svg{width:44%;height:44%;fill:var(--icon,#3c4a63);transition:fill .6s}
+.b1{width:58px;height:58px;left:7vw;bottom:36svh}
+.b2{width:42px;height:42px;left:15vw;bottom:44svh}
+.b3{width:80px;height:80px;right:9vw;bottom:40svh}
+.b4{width:40px;height:40px;right:5vw;bottom:50svh}
+.b5{width:64px;height:64px;right:5vw;bottom:27svh}
+/* ---------- after the pin: products + footer ---------- */
+.products{position:relative;z-index:5;background:linear-gradient(180deg,#f4f8ff,#e6eefc);padding:12svh 7vw 8svh}
+.products h2{font-size:clamp(34px,9vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1.02;
+  background:linear-gradient(180deg,#2f7bff,#a8c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.products p{margin:16px 0 40px;color:#33507f;font-weight:500;max-width:46ch;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid figure{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(60,90,170,.14)}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.grid figcaption{padding:13px 16px;font-weight:700;font-size:15px;color:#1c3d7a}
+footer{background:#0e2a1c;color:#eaf4ec;padding:10svh 7vw calc(8svh + env(safe-area-inset-bottom));text-align:center}
+footer .big{font-size:clamp(36px,10vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1.02}
+footer p{margin:18px auto 30px;color:rgba(234,244,236,.78);max-width:44ch;line-height:1.6;font-weight:500}
+footer .cta{opacity:1;transform:none;pointer-events:auto;margin-top:0}
+footer .fine{margin-top:44px;font-size:13px;color:rgba(234,244,236,.55)}
+/* ---------- laptop: separate composition ---------- */
+@media(min-width:900px){
+  .copy{left:7vw;top:26svh;max-width:56vw}
+  h1{font-size:clamp(64px,6.3vw,104px)}
+  .signature{right:6vw;bottom:8svh}
+  .scroll-hint{left:7vw;bottom:8svh}
+  .candle-poster{left:auto;right:9vw;transform:none;width:min(30vw,400px);bottom:9svh}
+  .shadow-blob{left:auto;right:12vw;transform:none;bottom:7.5svh}
+  .b1{left:auto;right:34vw;bottom:52svh}.b2{left:auto;right:38vw;bottom:64svh}
+  .b3{right:8vw;bottom:58svh}.b4{right:4vw;bottom:70svh}.b5{right:3.5vw;bottom:40svh}
+  .grid{grid-template-columns:repeat(4,1fr);gap:18px}
+  .dots{right:2.6vw}
+}
+@media(prefers-reduced-motion:reduce){.cta{transition:none}}
+</style>
+</head>
+<body data-state="0">
+<div id="stage-wrap">
+ <section id="stage" aria-label="Morya Melts scents">
+  <div class="wordmark">morya melts.</div>
+  <div class="copy">
+    <h1 id="headline" aria-live="polite"></h1>
+    <p class="sub" id="sub"></p>
+    <p class="biz" id="biz"></p>
+    <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+  <div class="shadow-blob" aria-hidden="true"></div>
+  <img class="candle-poster" id="candle-poster" src="assets/sacred-botanicals-poster.webp" alt="Morya Melts Sacred Botanicals candle" />
+  <canvas id="candle-canvas" aria-hidden="true"></canvas>
+  <div class="bubble b1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.9 2.1 2.7 10.6c-.9.4-.9 1.7.1 2l4.8 1.5 1.9 5.8c.3.9 1.5 1.1 2.1.4l2.6-3 4.9 3.6c.8.6 2 .2 2.2-.8l2.3-16.4c.2-1.1-.8-2-1.7-1.6zM8.6 13.2l10-6.3-8.2 7.5-.5 3.4-1.3-4.6z"/></svg></div>
+  <div class="bubble b2" aria-hidden="true"></div>
+  <div class="bubble b3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div>
+  <div class="bubble b4" aria-hidden="true"></div>
+  <div class="bubble b5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="scroll-hint">Scroll</div>
+  <div class="signature"><b>KAJAL</b><span>Morya Melts.</span></div>
+ </section>
+</div>
+
+<section class="products">
+  <h2>Handmade,<br/>ready to glow.</h2>
+  <p>Every Morya Melts candle is handmade and hand-poured in small batches by Kajal — budget-friendly, aesthetic, and delivered pan-India.</p>
+  <div class="grid">
+    <figure><img src="assets/p1-lotus-pond.jpg" alt="Lotus Pond candle" loading="lazy"/><figcaption>Lotus Pond</figcaption></figure>
+    <figure><img src="assets/p2-sea-glass.jpg" alt="Sea Glass candle" loading="lazy"/><figcaption>Sea Glass</figcaption></figure>
+    <figure><img src="assets/p3-citrus-cinnamon.jpg" alt="Citrus and Cinnamon candle" loading="lazy"/><figcaption>Citrus &amp; Cinnamon</figcaption></figure>
+    <figure><img src="assets/p4-rose.jpg" alt="Morya Melts candle" loading="lazy"/><figcaption>Sacred Botanicals</figcaption></figure>
+    <figure><img src="assets/p5-tulip-bouquet.jpg" alt="Morya Melts candle" loading="lazy"/><figcaption>Handmade by Kajal</figcaption></figure>
+    <figure><img src="assets/p6-bear-dessert.jpg" alt="Morya Melts candle" loading="lazy"/><figcaption>Small batches</figcaption></figure>
+    <figure><img src="assets/p7-floral-urli.jpg" alt="Morya Melts candle" loading="lazy"/><figcaption>Pan-India delivery</figcaption></figure>
+    <figure><img src="assets/p8-floral-car.jpg" alt="Morya Melts candle" loading="lazy"/><figcaption>Order on WhatsApp</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <div class="big">What's one new<br/>scent you're lighting?</div>
+  <p>Handmade scented candles, hand-poured in small batches by Kajal. Pan-India delivery — order on WhatsApp.</p>
+  <a class="cta" href="https://wa.me/917724979101?text=Hi%20Morya%20Melts%2C%20I%20want%20to%20order%20a%20candle" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <div class="fine">morya melts. · @_morya_melts_ · 77249 79101</div>
+</footer>
+
+<script>
+
+    /* ===== Ulta-grammar stage: 5 scroll sections, pinned candle (Pepsi/Dialed scrub) ===== */
+    const STATES = [
+      { id:0, lines:["What's one new","scent you're","lighting?"], pink:"Follow", sub:" for more Morya Melts glow.",
+        biz:"Handmade scented candles, hand-poured in small batches by Kajal.",
+        g:['#ffffff','#eef3fe','#d3e1fb'], h:['#2f7bff','#5b9bff','#a8c8ff'], subC:'#1c3d7a', bizC:'rgba(28,61,122,.72)',
+        wm:'#0b0f16', sig:'#2f7bff', sig2:'#5a6b8c', icon:'#3c4a63', waxHex:'#eeddb9', rimHex:'#bcd4ff' },
+      { id:1, lines:["Lotus","Pond","blooms."], pink:"Hand-poured", sub:" in small batches.",
+        biz:"Lotus Pond — one of our handmade scented candles, by Kajal.",
+        g:['#ffffff','#fdf0f4','#f6d3e0'], h:['#b81e5b','#e0558a','#f2a7c3'], subC:'#6d1236', bizC:'rgba(109,18,54,.7)',
+        wm:'#2a0a18', sig:'#b81e5b', sig2:'#8c5a70', icon:'#6d3550', waxHex:'#eeddb9', rimHex:'#e8a7b8' },
+      { id:2, lines:["Sea","Glass","drifts in."], pink:"Budget-friendly,", sub:" aesthetic candles.",
+        biz:"Sea Glass — handmade, hand-poured, delivered pan-India.",
+        g:['#ffffff','#ecf7f4','#c9e9e0'], h:['#067a68','#1fa58d','#7fd1c0'], subC:'#07473d', bizC:'rgba(7,71,61,.7)',
+        wm:'#06231e', sig:'#067a68', sig2:'#527a72', icon:'#2c5a52', waxHex:'#eeddb9', rimHex:'#7fd1c0' },
+      { id:3, lines:["Citrus &","Cinnamon","warms up."], pink:"Order", sub:" on WhatsApp, pan-India delivery.",
+        biz:"Citrus & Cinnamon in our Sacred Amber jar — handmade by Kajal.",
+        g:['#ffffff','#fdf3e7','#f7dcbc'], h:['#c2510a','#e07f2e','#f4b878'], subC:'#6d2c05', bizC:'rgba(109,44,5,.72)',
+        wm:'#2e1503', sig:'#c2510a', sig2:'#8c6a4a', icon:'#6d4a2c', waxHex:'#eeddb9', rimHex:'#f0b868' },
+      { id:4, lines:["Ready to","glow with","Morya?"], pink:"Order", sub:" on WhatsApp — pan-India delivery.",
+        biz:"Handmade scented candles, hand-poured in small batches by Kajal.",
+        g:['#123524','#0e2a1c','#081c12'], h:['#ffffff','#ffe9c4','#f4c97e'], subC:'#eaf4ec', bizC:'rgba(234,244,236,.75)',
+        wm:'#eaf4ec', sig:'#f4c97e', sig2:'rgba(234,244,236,.7)', icon:'#eaf4ec', waxHex:'#eeddb9', rimHex:'#f4c97e' }
+    ];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stageWrap = document.getElementById('stage-wrap');
+    const headlineEl = document.getElementById('headline');
+    const subEl = document.getElementById('sub');
+    const bizEl = document.getElementById('biz');
+    const candleCanvas = document.getElementById('candle-canvas');
+    const candlePoster = document.getElementById('candle-poster');
+    const dots = [...document.querySelectorAll('.dots i')];
+    const bubbles = [...document.querySelectorAll('.bubble')];
+    let THREE = null, activeStateIdx = 0, morphToken = 0;
+    const clockStart = performance.now();
+    let smoothStageProgress = 0;
+    function smoothstep(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+    function checkWebGLVisibility(){ renderActive = stageWrap.getBoundingClientRect().bottom > 0; }
+
+    function renderCopy(s, animate){
+      const tok = ++morphToken;
+      headlineEl.innerHTML = s.lines.map(l=>`<span class="mask"><span class="line">${l}</span></span>`).join('');
+      subEl.innerHTML = `<span class="pink">${s.pink}</span>${s.sub}`;
+      bizEl.textContent = s.biz;
+      if (animate && !reducedMotion){
+        headlineEl.querySelectorAll('.line').forEach((el,i)=>{
+          el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],
+            {duration:820, delay:i*90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+        });
+        [subEl,bizEl].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+          {duration:640, delay:260+i*90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+      }
+      return tok;
+    }
+    const hexRgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    const mix = (a,b,t)=>{const A=hexRgb(a),B=hexRgb(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`;};
+    function applyTheme(p){ /* p: 0..4 continuous — ground + headline gradient lerp between sections */
+      const i = Math.min(3, Math.floor(p)), t = Math.min(1, Math.max(0, p-i));
+      const A = STATES[i], B = STATES[i+1], r = document.documentElement.style;
+      const ease = t*t*(3-2*t);
+      r.setProperty('--g1', mix(A.g[0],B.g[0],ease)); r.setProperty('--g2', mix(A.g[1],B.g[1],ease)); r.setProperty('--g3', mix(A.g[2],B.g[2],ease));
+      r.setProperty('--h1', mix(A.h[0],B.h[0],ease)); r.setProperty('--h2', mix(A.h[1],B.h[1],ease)); r.setProperty('--h3', mix(A.h[2],B.h[2],ease));
+      const S = ease < .5 ? A : B;
+      r.setProperty('--sub',S.subC); r.setProperty('--biz',S.bizC); r.setProperty('--wm',S.wm);
+      r.setProperty('--sig',S.sig); r.setProperty('--sig2',S.sig2); r.setProperty('--icon',S.icon);
+      r.setProperty('--dot-on',S.h[0]);
+    }
+    function setState(idx, animate=true){
+      if (idx === activeStateIdx && animate) return;
+      activeStateIdx = idx;
+      document.body.dataset.state = idx;
+      dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
+      renderCopy(STATES[idx], animate);
+      if (typeof syncJarAppearance === 'function' && THREE) syncJarAppearance(STATES[idx]);
+      if (idx >= 3) candlePoster.src = 'assets/sacred-amber-poster.webp';
+      else candlePoster.src = 'assets/sacred-botanicals-poster.webp';
+    }
+    renderCopy(STATES[0], true); applyTheme(0);
+
+    /* candle pose per section (screen-space targets, lerped in tick) */
+    function updateCandlePose(p, elapsed, lerpF){
+      if (!glReady) return;
+      const mob = innerWidth < 768;
+      const vFOV = THREE.MathUtils.degToRad(camera.fov);
+      const visH = 2*Math.tan(vFOV/2)*camera.position.z, visW = visH*camera.aspect;
+      const base = mob ? Math.min(.72, visW*.40) : Math.min(1.05, visW*.185);
+      /* keyframes [x(frac visW), y(frac visH from centre), scaleMul, tiltZ] per section */
+      const K = mob
+        ? [[0,-.30,1.02,-.05],[ -.10,-.28,.94,.07],[.10,-.28,.94,-.08],[-.08,-.27,.96,.06],[0,-.26,1.04,-.04]]
+        : [[.24,-.20,1.05,-.05],[.20,-.16,.97,.07],[.27,-.16,.97,-.08],[.21,-.15,.99,.06],[.24,-.14,1.08,-.04]];
+      const i = Math.min(3, Math.floor(p)), t = Math.min(1, Math.max(0, p-i));
+      const e = t*t*(3-2*t), A=K[i], B=K[i+1], L=(a,b)=>a+(b-a)*e;
+      const bob = reducedMotion ? 0 : Math.sin(elapsed*1.25)*.022;
+      const tx = L(A[0],B[0])*visW, ty = camera.position.y + L(A[1],B[1])*visH + bob;
+      candleGroup.position.x += (tx-candleGroup.position.x)*lerpF;
+      candleGroup.position.y += (ty-candleGroup.position.y)*lerpF;
+      const s = base*L(A[2],B[2]), cs = candleGroup.scale.x + (s-candleGroup.scale.x)*lerpF;
+      candleGroup.scale.set(cs,cs,cs);
+      const spin = p*Math.PI*1.5; /* gentle Pepsi turn across sections, label back at stops */
+      candleGroup.rotation.y += (spin-candleGroup.rotation.y)*lerpF;
+      candleGroup.rotation.z += (L(A[3],B[3])-candleGroup.rotation.z)*lerpF;
+      candleGroup.rotation.x += (.14-candleGroup.rotation.x)*lerpF;
+      const cf = Math.min(1, lerpF*1.35);
+      currentWaxColor.lerp(targetWaxColor, cf); currentRimColor.lerp(targetRimColor, cf);
+      waxMat.color.copy(currentWaxColor); glassRimLight.color.copy(currentRimColor);
+      if (!reducedMotion){
+        flameMat.uniforms.uTime.value = elapsed;
+        flameLight.intensity = 1.75 + Math.sin(elapsed*13.7)*.2 + Math.cos(elapsed*23.1)*.12;
+        haloSprite.material.opacity = .36 + Math.sin(elapsed*11.3)*.05;
+      }
+    }
+
+    let rawP = 0, smoothP = 0, lastNow = performance.now();
+    function computeP(){
+      const span = Math.max(1, stageWrap.offsetHeight - innerHeight);
+      return Math.max(0, Math.min(4, (scrollY - stageWrap.offsetTop)/span*4));
+    }
+    function tick(now){
+      requestAnimationFrame(tick);
+      const dt = Math.min(120, now-lastNow); lastNow = now;
+      rawP = computeP();
+      smoothP += (rawP-smoothP) * (reducedMotion ? 1 : 1-Math.pow(.0018, dt/1000));
+      if (Math.abs(rawP-smoothP) < .0004) smoothP = rawP;
+      smoothStageProgress = smoothP/4;
+      applyTheme(smoothP);
+      const idx = Math.max(0, Math.min(4, Math.round(smoothP)));
+      if (idx !== activeStateIdx) setState(idx);
+      const elapsed = (now-clockStart)/1000;
+      if (!reducedMotion) bubbles.forEach((b,i)=>{
+        const f = Math.sin(elapsed*(.7+i*.13)+i*1.7)*9;
+        const px = (smoothP - Math.floor(smoothP)) * (i%2 ? -14 : 14);
+        b.style.transform = `translate(${px}px,${f - smoothP*6*(i%3+1)}px)`;
+      });
+      checkWebGLVisibility();
+      if (glReady && renderActive){
+        updateCandlePose(smoothP, elapsed, reducedMotion ? 1 : 1-Math.pow(.0001, dt/1000));
+        renderer.render(scene, camera);
+      }
+    }
+    addEventListener('resize', ()=>{
+      if (glReady){ renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+    });
+    requestAnimationFrame(tick);
+
+    let renderer, scene, camera, candleGroup, amberJarGroup, botJarGroup, waxMat, glassRimLight, flameLight, flameMat, flameMesh, haloSprite;
+    let labelFrontMat, labelCanvas, labelCtx, labelTexture;
+    let botCanvas, botCtx, botTexture, bandCanvas, bandCtx, bandTexture;
+    let glReady = false;
+    let renderActive = true;
+    let rafId = null;
+
+    let currentWaxColor, targetWaxColor, currentRimColor, targetRimColor;
+
+    function drawLotusMark(ctx, cx, baseY, scale) {
+      const angles = [-54, -36, -18, 0, 18, 36, 54];
+      const scales = [0.55, 0.72, 0.88, 1.0, 0.88, 0.72, 0.55];
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = '#d8b25c';
+      ctx.fillStyle = '#d8b25c';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 5;
+      angles.forEach((deg, idx) => {
+        const s = scales[idx];
+        ctx.save();
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(17, -40, 0, -82);
+        ctx.quadraticCurveTo(-17, -40, 0, 0);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, -72, 76, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // One petal/leaf silhouette from origin, pointing up (-y)
+    function petalPath(ctx, len, wid) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(wid, -len * 0.45, 0, -len);
+      ctx.quadraticCurveTo(-wid, -len * 0.45, 0, 0);
+      ctx.closePath();
+    }
+
+    function drawLeaf(ctx, x, y, len, angleDeg, fill) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      petalPath(ctx, len, len * 0.34);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(20,32,14,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.lineTo(0, -len + 6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPeony(ctx, x, y, r) {
+      const rings = [
+        { n: 9, f: 1.0, fill: '#d97f8a' },
+        { n: 7, f: 0.68, fill: '#e59aa1' },
+        { n: 5, f: 0.42, fill: '#eeb3b6' }
+      ];
+      rings.forEach((ring, ri) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.5;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.translate(0, -r * 0.30 * ring.f);
+          petalPath(ctx, r * ring.f, r * ring.f * 0.60);
+          ctx.fillStyle = ring.fill;
+          ctx.globalAlpha = 0.96;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#a03d4a';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e9cd77';
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * r * 0.09, y + Math.sin(a) * r * 0.09, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMarigold(ctx, x, y, r) {
+      const rings = [
+        { n: 14, f: 1.0, fill: '#cf701d' },
+        { n: 10, f: 0.62, fill: '#e08a2e' },
+        { n: 7, f: 0.36, fill: '#e79b3f' }
+      ];
+      rings.forEach((ring, ri) => {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.35;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.translate(0, -r * 0.26 * ring.f);
+          petalPath(ctx, r * ring.f, r * ring.f * 0.30);
+          ctx.fillStyle = ring.fill;
+          ctx.globalAlpha = 0.97;
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#b85c10';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f4b942';
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.4;
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * r * 0.08, y + Math.sin(a) * r * 0.08, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawBlueFlower(ctx, x, y, r) {
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a);
+        ctx.translate(0, -r * 0.42);
+        petalPath(ctx, r * 0.72, r * 0.72 * 0.52);
+        ctx.fillStyle = '#7d94c4';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#e8ca7d';
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.20, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawBud(ctx, x, y, s, angleDeg) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      petalPath(ctx, 34 * s, 15 * s);
+      ctx.fillStyle = '#c95f6d';
+      ctx.fill();
+      ctx.restore();
+      drawLeaf(ctx, x, y + 4, 30 * s, angleDeg + 140, '#476f36');
+      drawLeaf(ctx, x, y + 4, 30 * s, angleDeg - 140, '#567f42');
+    }
+
+    // Four-point gold sparkle
+    function drawStar4(ctx, x, y, r) {
+      ctx.beginPath();
+      ctx.moveTo(0 + x, -r + y);
+      ctx.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y);
+      ctx.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r);
+      ctx.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y);
+      ctx.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r);
+      ctx.closePath();
+      ctx.fillStyle = '#e9cd77';
+      ctx.fill();
+    }
+
+    // Small hummingbird silhouette with colour blocks (reads as a bird at texture scale)
+    function drawHummingbird(ctx, x, y, s, flip) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(flip * s, s);
+      // Tail feathers fanning down-left
+      ctx.strokeStyle = '#3d7a72';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (const dy of [30, 42, 52]) {
+        ctx.beginPath();
+        ctx.moveTo(-34, 8);
+        ctx.lineTo(-74, dy);
+        ctx.stroke();
+      }
+      // Far wing (violet)
+      ctx.fillStyle = 'rgba(122,84,164,0.75)';
+      ctx.beginPath();
+      ctx.moveTo(-4, -8);
+      ctx.quadraticCurveTo(-26, -52, -52, -58);
+      ctx.quadraticCurveTo(-30, -22, -14, -4);
+      ctx.closePath();
+      ctx.fill();
+      // Body
+      ctx.fillStyle = '#3f8f6e';
+      ctx.save();
+      ctx.translate(0, 0);
+      ctx.rotate(-0.30);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 31, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      // Pale belly
+      ctx.fillStyle = '#9fd4a8';
+      ctx.beginPath();
+      ctx.ellipse(4, 8, 20, 9, -0.30, 0, Math.PI * 2);
+      ctx.fill();
+      // Near wing (brighter violet)
+      ctx.fillStyle = 'rgba(146,104,190,0.9)';
+      ctx.beginPath();
+      ctx.moveTo(-2, -10);
+      ctx.quadraticCurveTo(-18, -60, -44, -72);
+      ctx.quadraticCurveTo(-24, -28, -10, -6);
+      ctx.closePath();
+      ctx.fill();
+      // Head + ruby gorget
+      ctx.fillStyle = '#35795c';
+      ctx.beginPath();
+      ctx.arc(27, -15, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#c2486b';
+      ctx.beginPath();
+      ctx.arc(24, -6, 7, 0, Math.PI * 2);
+      ctx.fill();
+      // Eye
+      ctx.fillStyle = '#141210';
+      ctx.beginPath();
+      ctx.arc(31, -18, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      // Long thin beak
+      ctx.strokeStyle = '#2b2118';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(38, -15);
+      ctx.lineTo(88, -9);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Lotus in engraved dark bronze for the gold medallion (mirrors drawLotusMark)
+    function drawLotusDark(ctx, cx, baseY, scale) {
+      const angles = [-54, -36, -18, 0, 18, 36, 54];
+      const scales = [0.55, 0.72, 0.88, 1.0, 0.88, 0.72, 0.55];
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = '#5f471a';
+      ctx.fillStyle = '#5f471a';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 6;
+      angles.forEach((deg, idx) => {
+        const s = scales[idx];
+        ctx.save();
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(17, -40, 0, -82);
+        ctx.quadraticCurveTo(-17, -40, 0, 0);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, -72, 76, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // One laurel branch: leaves sampled along a quadratic stem
+    function drawLaurel(ctx, cx, cy, side) {
+      const x0 = cx + side * 16, y0 = cy + 66;
+      const x1 = cx + side * 96, y1 = cy + 30;
+      const x2 = cx + side * 88, y2 = cy - 58;
+      ctx.strokeStyle = '#5f471a';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(x1, y1, x2, y2);
+      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const t = 0.12 + (i / 6) * 0.82;
+        const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * x1 + t * t * x2;
+        const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
+        const tx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1);
+        const ty = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1);
+        const tang = (Math.atan2(ty, tx) * 180) / Math.PI;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(((tang + 90 + side * 38) * Math.PI) / 180);
+        petalPath(ctx, 30, 10);
+        ctx.fillStyle = '#5f471a';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawJarLabel() {
+      if (!labelCtx) return;
+      const ctx = labelCtx;
+      const w = labelCanvas.width;
+      const h = labelCanvas.height;
+
+      // Full-wrap warm charcoal band
+      ctx.fillStyle = '#242019';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle vertical rib shading matching the fluted glass underneath
+      for (let x = 0; x < w; x += 8) {
+        ctx.fillStyle = (x / 8) % 2 === 0 ? 'rgba(255,255,255,0.020)' : 'rgba(0,0,0,0.045)';
+        ctx.fillRect(x, 0, 4, h);
+      }
+
+      // Top & bottom gold trim bands with seamless 32px diamond border
+      ctx.fillStyle = '#c9a24d';
+      ctx.fillRect(0, 16, w, 3);
+      ctx.fillRect(0, 61, w, 3);
+      ctx.fillRect(0, 448, w, 3);
+      ctx.fillRect(0, 493, w, 3);
+
+      ctx.strokeStyle = '#c9a24d';
+      ctx.lineWidth = 2;
+      const dHalf = 5.5;
+      for (let x = 16; x < w; x += 32) {
+        for (const cy of [40, 472]) {
+          ctx.beginPath();
+          ctx.moveTo(x, cy - dHalf);
+          ctx.lineTo(x + dHalf, cy);
+          ctx.lineTo(x, cy + dHalf);
+          ctx.lineTo(x - dHalf, cy);
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+
+      // Front Sacred Amber design centred at x=512 (u=0.25 faces camera)
+      drawLotusMark(ctx, 512, 190, 1);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const hasLetterSpacing = 'letterSpacing' in ctx;
+      if (hasLetterSpacing) ctx.letterSpacing = '10px';
+      ctx.font = '500 96px Fraunces, Georgia, serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('MORYA MELTS', 512, 272);
+
+      if (hasLetterSpacing) ctx.letterSpacing = '9px';
+      ctx.font = '600 30px Archivo, sans-serif';
+      ctx.fillStyle = '#c8ab6d';
+      ctx.fillText('HAND-POURED BOTANICAL WAX', 512, 326);
+
+      ctx.strokeStyle = '#c9a24d';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(402, 366);
+      ctx.lineTo(494, 366);
+      ctx.moveTo(530, 366);
+      ctx.lineTo(622, 366);
+      ctx.stroke();
+      ctx.fillStyle = '#c9a24d';
+      ctx.beginPath();
+      ctx.arc(512, 366, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (hasLetterSpacing) ctx.letterSpacing = '6px';
+      ctx.font = '600 34px Archivo, sans-serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('No. 01 — SACRED AMBER', 512, 410);
+      if (hasLetterSpacing) ctx.letterSpacing = '0px';
+
+      // Back seal centred at x=1536 (u=0.75 faces away at rest)
+      drawLotusMark(ctx, 1536, 215, 0.55);
+      ctx.font = '500 46px Fraunces, Georgia, serif';
+      ctx.fillStyle = '#dcb96a';
+      ctx.fillText('MORYA MELTS', 1536, 268);
+      ctx.font = '600 24px Archivo, sans-serif';
+      ctx.fillStyle = '#c8ab6d';
+      ctx.fillText('HAND-POURED · No. 01', 1536, 312);
+
+      if (labelTexture) labelTexture.needsUpdate = true;
+    }
+
+    // Antique-gold scrollwork rim band texture for Sacred Botanicals (2048x128)
+    function drawRimBand() {
+      if (!bandCtx) return;
+      const ctx = bandCtx;
+      const w = bandCanvas.width, h = bandCanvas.height;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#97762f');
+      g.addColorStop(0.5, '#7c5f22');
+      g.addColorStop(1, '#8a6a29');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // Pinstripes
+      ctx.fillStyle = '#e8ca7d';
+      ctx.fillRect(0, 6, w, 3);
+      ctx.fillRect(0, 119, w, 3);
+      ctx.fillStyle = '#4a380f';
+      ctx.fillRect(0, 14, w, 2);
+      ctx.fillRect(0, 112, w, 2);
+      // Repeating engraved scroll motif, one cell every 128px (divides 2048 exactly)
+      for (let cell = 0; cell < w; cell += 128) {
+        const cx = cell + 64;
+        for (const pass of [0, 1]) {
+          ctx.strokeStyle = pass === 0 ? 'rgba(240,214,140,0.35)' : 'rgba(56,40,10,0.85)';
+          ctx.lineWidth = pass === 0 ? 2 : 4.5;
+          const oy = pass === 0 ? -2 : 0;
+          ctx.beginPath();
+          ctx.arc(cx - 30, 64 + oy, 16, -0.4, 3.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx - 30, 64 + oy, 7, -0.4, 3.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + 30, 64 + oy, 16, Math.PI - 3.6, Math.PI + 0.4);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx + 30, 64 + oy, 7, Math.PI - 3.6, Math.PI + 0.4);
+          ctx.stroke();
+        }
+        // Centre diamond
+        ctx.save();
+        ctx.translate(cx, 64);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = 'rgba(232,202,125,0.30)';
+        ctx.strokeStyle = 'rgba(56,40,10,0.85)';
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(-7, -7, 14, 14);
+        ctx.strokeRect(-7, -7, 14, 14);
+        ctx.restore();
+      }
+      if (bandTexture) bandTexture.needsUpdate = true;
+    }
+
+    // Full-wrap hand-painted botanical texture with front medallion and back seal (2048x1024)
+    function drawBotanicalWrap() {
+      if (!botCtx) return;
+      const ctx = botCtx;
+      const w = botCanvas.width;
+      const h = botCanvas.height;
+
+      // Deep green painted ground with vertical falloff
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#5c7038');
+      g.addColorStop(0.35, '#43582a');
+      g.addColorStop(0.75, '#33461f');
+      g.addColorStop(1, '#243318');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft warm glow behind the medallion
+      const glow = ctx.createRadialGradient(512, 520, 40, 512, 520, 430);
+      glow.addColorStop(0, 'rgba(233,214,150,0.20)');
+      glow.addColorStop(1, 'rgba(233,214,150,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Winding stems behind the flowers
+      ctx.strokeStyle = '#2f4423';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      const stems = [
+        [120, 980, 200, 640, 190, 300],
+        [900, 990, 850, 660, 880, 330],
+        [1080, 990, 1200, 620, 1180, 310],
+        [1620, 990, 1700, 640, 1560, 230],
+        [1980, 990, 1900, 620, 1880, 440]
+      ];
+      stems.forEach(([x0, y0, x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(x1, y1, x2, y2);
+        ctx.stroke();
+      });
+
+      // Leaf scatter along the stems (greens + a teal accent leaf now and then)
+      const leafGreens = ['#476f36', '#567f42', '#6d9a58'];
+      const leafSpots = [
+        [150, 820, 74, -38], [215, 700, 66, 30], [140, 560, 70, -55], [240, 430, 60, 42],
+        [860, 830, 76, 38], [820, 690, 64, -30], [905, 560, 70, 55], [800, 430, 58, -42],
+        [1150, 830, 72, -34], [1230, 700, 62, 28], [1130, 560, 68, -50], [1245, 420, 56, 40],
+        [1660, 840, 74, 34], [1600, 700, 64, -28], [1740, 580, 70, 52], [1520, 400, 58, -40],
+        [1930, 830, 70, -30], [1860, 690, 62, 30], [1960, 560, 64, -48],
+        [420, 880, 66, -42], [620, 900, 70, 36], [1450, 900, 66, -36], [350, 160, 58, 150],
+        [700, 150, 60, 205], [1300, 140, 58, 160], [1800, 150, 60, 195]
+      ];
+      leafSpots.forEach(([x, y, len, ang], i) => {
+        drawLeaf(ctx, x, y, len, ang, i % 5 === 4 ? '#3d7a72' : leafGreens[i % 3]);
+      });
+
+      // Wrap-around flower clusters (back + sides, seen as the jar rotates)
+      drawMarigold(ctx, 1180, 300, 78);
+      drawPeony(ctx, 1560, 215, 64);
+      drawPeony(ctx, 1885, 435, 84);
+      drawPeony(ctx, 1330, 765, 88);
+      drawMarigold(ctx, 1720, 825, 74);
+      drawMarigold(ctx, 1995, 865, 56);
+      drawBlueFlower(ctx, 1210, 560, 26);
+      drawBlueFlower(ctx, 1830, 645, 24);
+      drawBud(ctx, 1090, 470, 1.0, -24);
+      drawBud(ctx, 1690, 350, 1.1, 20);
+      drawBud(ctx, 1470, 600, 0.9, -14);
+
+      // Front clusters flanking the medallion
+      drawPeony(ctx, 196, 286, 92);
+      drawMarigold(ctx, 872, 318, 76);
+      drawPeony(ctx, 168, 742, 84);
+      drawMarigold(ctx, 884, 768, 88);
+      drawBlueFlower(ctx, 300, 468, 26);
+      drawBlueFlower(ctx, 742, 452, 24);
+      drawBud(ctx, 330, 830, 1.0, 18);
+      drawBud(ctx, 700, 180, 1.0, -160);
+      drawBud(ctx, 250, 150, 0.9, 168);
+
+      // Gold star sparkles (fixed positions, kept clear of the medallion rect 250..775 x 270..810)
+      const stars = [
+        [120, 120, 16], [420, 90, 12], [660, 130, 18], [960, 180, 14], [1120, 120, 16],
+        [1420, 90, 13], [1760, 120, 17], [2010, 260, 13], [90, 430, 13], [980, 520, 15],
+        [1080, 700, 13], [1290, 460, 16], [1560, 560, 12], [1900, 700, 15], [480, 930, 15],
+        [760, 950, 12], [1180, 940, 16], [1620, 950, 13], [60, 700, 12], [1030, 880, 12]
+      ];
+      stars.forEach(([x, y, r]) => drawStar4(ctx, x, y, r));
+
+      // Hummingbirds flanking the medallion, beaks toward it
+      drawHummingbird(ctx, 208, 600, 1.0, 1);
+      drawHummingbird(ctx, 816, 600, 1.0, -1);
+
+      // ---- Central gold medallion (front, centred x=512) ----
+      const plaque = new Path2D();
+      plaque.moveTo(512, 285);
+      plaque.bezierCurveTo(560, 300, 585, 330, 640, 345);
+      plaque.bezierCurveTo(715, 365, 747, 430, 747, 520);
+      plaque.bezierCurveTo(747, 620, 700, 690, 620, 730);
+      plaque.bezierCurveTo(565, 756, 540, 772, 512, 795);
+      plaque.bezierCurveTo(484, 772, 459, 756, 404, 730);
+      plaque.bezierCurveTo(324, 690, 277, 620, 277, 520);
+      plaque.bezierCurveTo(277, 430, 309, 365, 384, 345);
+      plaque.bezierCurveTo(439, 330, 464, 300, 512, 285);
+      plaque.closePath();
+      const pg = ctx.createLinearGradient(0, 285, 0, 795);
+      pg.addColorStop(0, '#b08d3e');
+      pg.addColorStop(0.5, '#8a6a29');
+      pg.addColorStop(1, '#a07c33');
+      ctx.fillStyle = pg;
+      ctx.fill(plaque);
+      ctx.strokeStyle = '#e8ca7d';
+      ctx.lineWidth = 5;
+      ctx.stroke(plaque);
+      // Inset engraved field
+      ctx.save();
+      ctx.translate(512, 540);
+      ctx.scale(0.92, 0.92);
+      ctx.translate(-512, -540);
+      ctx.fillStyle = 'rgba(90,66,20,0.28)';
+      ctx.fill(plaque);
+      ctx.strokeStyle = 'rgba(70,52,16,0.85)';
+      ctx.lineWidth = 3;
+      ctx.stroke(plaque);
+      ctx.restore();
+      // Finial diamonds, top and bottom
+      for (const fy of [272, 808]) {
+        ctx.save();
+        ctx.translate(512, fy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#e8ca7d';
+        ctx.fillRect(-8, -8, 16, 16);
+        ctx.restore();
+      }
+
+      const hasLS = 'letterSpacing' in ctx;
+      // Arched "MORYA MELTS" over the lotus (letters along an arc, embossed)
+      const archText = 'MORYA MELTS';
+      const archR = 158;
+      const archCx = 512, archCy = 548;
+      const spread = 2.05; // radians total
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 55px Fraunces, Georgia, serif';
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.6 : 0;
+        for (let i = 0; i < archText.length; i++) {
+          const t = archText.length === 1 ? 0.5 : i / (archText.length - 1);
+          const ang = -spread / 2 + t * spread;
+          const lx = archCx + Math.sin(ang) * archR;
+          const ly = archCy - Math.cos(ang) * archR + oy;
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(ang);
+          ctx.fillText(archText[i], 0, 0);
+          ctx.restore();
+        }
+      }
+      // Lotus + laurel at the medallion heart
+      drawLaurel(ctx, 512, 486, -1);
+      drawLaurel(ctx, 512, 486, 1);
+      drawLotusDark(ctx, 512, 512, 0.66);
+      for (const sx of [408, 616]) drawStar4(ctx, sx, 452, 11);
+
+      // Straight emblem lines (embossed: light offset pass, then dark)
+      if (hasLS) ctx.letterSpacing = '4px';
+      ctx.font = '600 57px Fraunces, Georgia, serif';
+      for (const pass of [0, 1]) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.6 : 0;
+        ctx.fillText('SACRED', 512, 592 + oy);
+        ctx.fillText('BOTANICALS', 512, 654 + oy);
+      }
+      // Divider
+      ctx.strokeStyle = '#503c13';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(402, 692);
+      ctx.lineTo(494, 692);
+      ctx.moveTo(530, 692);
+      ctx.lineTo(622, 692);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(512, 692);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#503c13';
+      ctx.fillRect(-4.5, -4.5, 9, 9);
+      ctx.restore();
+      // Base line
+      if (hasLS) ctx.letterSpacing = '5px';
+      ctx.font = '600 27px Archivo, sans-serif';
+      for (const pass of [0, 1]) {
+        ctx.fillStyle = pass === 0 ? 'rgba(240,214,140,0.55)' : '#503c13';
+        const oy = pass === 0 ? 1.4 : 0;
+        ctx.fillText('HAND-POURED', 512, 726 + oy);
+        ctx.fillText('SOY CANDLE', 512, 758 + oy);
+      }
+      if (hasLS) ctx.letterSpacing = '0px';
+
+      // ---- Back seal (x=1536, faces away at rest): gold disc, wreath, lotus ----
+      const sealG = ctx.createRadialGradient(1536, 470, 20, 1536, 470, 150);
+      sealG.addColorStop(0, '#b08d3e');
+      sealG.addColorStop(1, '#86682c');
+      ctx.fillStyle = sealG;
+      ctx.beginPath();
+      ctx.arc(1536, 470, 148, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e8ca7d';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(70,52,16,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(1536, 470, 132, 0, Math.PI * 2);
+      ctx.stroke();
+      drawLotusDark(ctx, 1536, 486, 0.62);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#503c13';
+      ctx.font = '600 38px Fraunces, Georgia, serif';
+      ctx.fillText('MORYA MELTS', 1536, 566);
+      if (hasLS) ctx.letterSpacing = '3px';
+      ctx.font = '600 24px Archivo, sans-serif';
+      ctx.fillText('SACRED BOTANICALS', 1536, 606);
+      if (hasLS) ctx.letterSpacing = '0px';
+
+      if (botTexture) botTexture.needsUpdate = true;
+    }
+
+    function syncJarAppearance(state) {
+      if (!THREE) return;
+      targetWaxColor.set(state.waxHex);
+      targetRimColor.set(state.rimHex);
+      updateJarVisibility();
+      if (reducedMotion && glReady) {
+        currentWaxColor.copy(targetWaxColor);
+        currentRimColor.copy(targetRimColor);
+        waxMat.color.copy(currentWaxColor);
+        glassRimLight.color.copy(currentRimColor);
+        renderer.render(scene, camera);
+      }
+    }
+
+    // Per-state jar skin: Sacred Botanicals for Opening (0), Lotus (1), Sea Glass (2);
+    // Sacred Amber only for Citrus (3)
+    function updateJarVisibility() {
+      if (!amberJarGroup || !botJarGroup) return;
+      const id = STATES[activeStateIdx].id;
+      const isAmber = id >= 3;
+      amberJarGroup.visible = isAmber;
+      botJarGroup.visible = !isAmber;
+    }
+
+    function createStudioEnvironment(glRenderer) {
+      const pmrem = new THREE.PMREMGenerator(glRenderer);
+      pmrem.compileEquirectangularShader();
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color('#241c15');
+
+      const boxMatLeft = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.05, 1.85) });
+      const boxLeft = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 8.0), boxMatLeft);
+      boxLeft.position.set(-4.2, 1.2, 2.2);
+      boxLeft.lookAt(0, 0, 0);
+      envScene.add(boxLeft);
+
+      const boxMatRight = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.32, 1.15) });
+      const boxRight = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 7.5), boxMatRight);
+      boxRight.position.set(4.5, 0.8, 1.8);
+      boxRight.lookAt(0, 0, 0);
+      envScene.add(boxRight);
+
+      const topStrip = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.0, 2.5),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.78, 1.56) })
+      );
+      topStrip.position.set(0, 5.0, 1.0);
+      topStrip.lookAt(0, 0, 0);
+      envScene.add(topStrip);
+
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      return envRT.texture;
+    }
+
+    async function initCandleScene() {
+      try {
+        THREE = await import('three');
+      } catch (e) {
+        return; // Keep poster fallback visible if CDN unreachable
+      }
+
+      currentWaxColor = new THREE.Color(STATES[activeStateIdx].waxHex);
+      targetWaxColor = new THREE.Color(STATES[activeStateIdx].waxHex);
+      currentRimColor = new THREE.Color(STATES[activeStateIdx].rimHex);
+      targetRimColor = new THREE.Color(STATES[activeStateIdx].rimHex);
+
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas: candleCanvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+      } catch (e) {
+        return; // Keep poster fallback visible
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.75 : 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.94;
+
+      scene = new THREE.Scene();
+      scene.environment = createStudioEnvironment(renderer);
+
+      camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 30);
+      camera.position.set(0, 0.16, 6.2);
+
+      // Studio 3-point lighting + localized warm flame light (keeps tinted wax color accurate)
+      scene.add(new THREE.AmbientLight('#ffffff', 0.56));
+
+      const keyLight = new THREE.DirectionalLight('#fffaf2', 1.05);
+      keyLight.position.set(-3.2, 3.8, 4.4);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight('#dce4ec', 0.44);
+      fillLight.position.set(3.4, 1.2, 2.6);
+      scene.add(fillLight);
+
+      glassRimLight = new THREE.DirectionalLight(STATES[0].rimHex, 0.9);
+      glassRimLight.position.set(2.2, 1.4, -3.5);
+      scene.add(glassRimLight);
+
+      candleGroup = new THREE.Group();
+      scene.add(candleGroup);
+      // Two-jar architecture: separate child groups for Sacred Amber (states 0 & 3) and Sacred Botanicals
+      amberJarGroup = new THREE.Group();
+      candleGroup.add(amberJarGroup);
+      botJarGroup = new THREE.Group();
+      candleGroup.add(botJarGroup);
+
+      // 1. Fluted Amber-Tinted Glass Jar (LatheGeometry with vertical flutes per GLASS-STANDARD)
+      const jarProfile = [
+        new THREE.Vector2(0.0, -0.64),
+        new THREE.Vector2(0.42, -0.64),
+        new THREE.Vector2(0.47, -0.62),
+        new THREE.Vector2(0.49, -0.56),
+        new THREE.Vector2(0.54, 0.50),
+        new THREE.Vector2(0.545, 0.545),
+        new THREE.Vector2(0.528, 0.565),
+        new THREE.Vector2(0.508, 0.55),
+        new THREE.Vector2(0.502, 0.50),
+        new THREE.Vector2(0.46, -0.49),
+        new THREE.Vector2(0.0, -0.49)
+      ];
+      const glassGeo = new THREE.LatheGeometry(jarProfile, 36);
+      const gPos = glassGeo.attributes.position;
+      for (let i = 0; i < gPos.count; i++) {
+        const gx = gPos.getX(i), gy = gPos.getY(i), gz = gPos.getZ(i);
+        const gr = Math.hypot(gx, gz);
+        if (gr < 1e-4) continue;
+        const gth = Math.atan2(gx, gz);
+        let amp = 0.006;
+        amp += 0.022 * smoothstep(0.30, 0.46, gy);        // strong flutes in the rim band
+        amp += 0.010 * (1 - smoothstep(-0.46, -0.30, gy)); // flutes through the thick base
+        const gf = 1 + amp * Math.cos(gth * 44);
+        gPos.setX(i, gx * gf);
+        gPos.setZ(i, gz * gf);
+      }
+      glassGeo.computeVertexNormals();
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: '#e9d6ae',
+        roughness: 0.05,
+        metalness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        ior: 1.52,
+        reflectivity: 1.0,
+        envMapIntensity: 1.85,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false
+      });
+      const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+      amberJarGroup.add(glassMesh);
+
+      // Thick Heavy Glass Base Disc with warm thickness shading (GLASS-STANDARD)
+      const baseGeo = new THREE.CylinderGeometry(0.468, 0.432, 0.145, 32);
+      const baseMat = new THREE.MeshStandardMaterial({
+        color: '#a8895a',
+        roughness: 0.12,
+        metalness: 0.14,
+        envMapIntensity: 1.6,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false
+      });
+      const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+      baseMesh.position.y = -0.565;
+      amberJarGroup.add(baseMesh);
+
+      // Top Curved Specular Glass Rim Ring
+      const rimGeo = new THREE.TorusGeometry(0.525, 0.017, 10, 36);
+      const rimMat = new THREE.MeshStandardMaterial({
+        color: '#e3cf9f',
+        roughness: 0.08,
+        metalness: 0.18,
+        envMapIntensity: 2.1,
+        transparent: true,
+        opacity: 0.72
+      });
+      const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+      rimMesh.rotation.x = Math.PI / 2;
+      rimMesh.position.y = 0.548;
+      amberJarGroup.add(rimMesh);
+
+      // 2. Sculpted Wax Body with subtle concave melt-pool surface
+      const waxProfile = [
+        new THREE.Vector2(0.0, -0.475),
+        new THREE.Vector2(0.452, -0.475),
+        new THREE.Vector2(0.488, 0.365),
+        new THREE.Vector2(0.478, 0.378),
+        new THREE.Vector2(0.32, 0.358),
+        new THREE.Vector2(0.11, 0.344),
+        new THREE.Vector2(0.0, 0.342)
+      ];
+      const waxGeo = new THREE.LatheGeometry(waxProfile, 36);
+      waxMat = new THREE.MeshStandardMaterial({
+        color: currentWaxColor,
+        roughness: 0.62,
+        metalness: 0.02,
+        envMapIntensity: 0.45
+      });
+      const waxMesh = new THREE.Mesh(waxGeo, waxMat);
+      candleGroup.add(waxMesh);
+
+      // Subtle glossy wax melt pool disc around the wick
+      const poolGeo = new THREE.CircleGeometry(0.30, 32);
+      const poolMat = new THREE.MeshStandardMaterial({
+        color: '#f3d9a0',
+        roughness: 0.08,
+        metalness: 0.06,
+        transparent: true,
+        opacity: 0.5
+      });
+      const poolMesh = new THREE.Mesh(poolGeo, poolMat);
+      poolMesh.rotation.x = -Math.PI / 2;
+      poolMesh.position.y = 0.360;
+      candleGroup.add(poolMesh);
+
+      // 3. Canvas-Drawn Jar Label (Fixed full-wrap Sacred Amber charcoal & gold band)
+      labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 2048;
+      labelCanvas.height = 512;
+      labelCtx = labelCanvas.getContext('2d');
+      labelTexture = new THREE.CanvasTexture(labelCanvas);
+      labelTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      labelTexture.colorSpace = THREE.SRGBColorSpace;
+      drawJarLabel();
+
+      const labelGeo = new THREE.CylinderGeometry(0.540, 0.503, 0.78, 64, 1, true, -Math.PI / 2, Math.PI * 2);
+      labelFrontMat = new THREE.MeshStandardMaterial({
+        map: labelTexture,
+        transparent: false,
+        roughness: 0.42,
+        metalness: 0.05,
+        depthWrite: true
+      });
+      const labelMesh = new THREE.Mesh(labelGeo, labelFrontMat);
+      labelMesh.position.y = -0.04;
+      amberJarGroup.add(labelMesh);
+
+      // 3b. Sacred Botanicals Jar (smooth olive glass, gold rim band, painted floral wrap)
+      const botGlassGeo = new THREE.LatheGeometry(jarProfile, 36);
+      const botGlassMat = new THREE.MeshPhysicalMaterial({
+        color: '#86914c', roughness: 0.05, metalness: 0.02, clearcoat: 1.0,
+        clearcoatRoughness: 0.04, ior: 1.52, reflectivity: 1.0, envMapIntensity: 1.85,
+        transparent: true, opacity: 0.32, depthWrite: false
+      });
+      const botGlassMesh = new THREE.Mesh(botGlassGeo, botGlassMat);
+      botJarGroup.add(botGlassMesh);
+
+      const botBaseGeo = new THREE.CylinderGeometry(0.468, 0.432, 0.145, 32);
+      const botBaseMat = new THREE.MeshStandardMaterial({
+        color: '#66703a', roughness: 0.14, metalness: 0.12, envMapIntensity: 1.5,
+        transparent: true, opacity: 0.5, depthWrite: false
+      });
+      const botBaseMesh = new THREE.Mesh(botBaseGeo, botBaseMat);
+      botBaseMesh.position.y = -0.565;
+      botJarGroup.add(botBaseMesh);
+
+      const botRimGeo = new THREE.TorusGeometry(0.525, 0.015, 10, 36);
+      const botRimMat = new THREE.MeshStandardMaterial({
+        color: '#9a7b34', roughness: 0.32, metalness: 0.72, envMapIntensity: 1.6
+      });
+      const botRimMesh = new THREE.Mesh(botRimGeo, botRimMat);
+      botRimMesh.rotation.x = Math.PI / 2;
+      botRimMesh.position.y = 0.552;
+      botJarGroup.add(botRimMesh);
+
+      // Engraved antique-gold rim band canvas texture
+      bandCanvas = document.createElement('canvas');
+      bandCanvas.width = 2048;
+      bandCanvas.height = 128;
+      bandCtx = bandCanvas.getContext('2d');
+      bandTexture = new THREE.CanvasTexture(bandCanvas);
+      bandTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      bandTexture.colorSpace = THREE.SRGBColorSpace;
+      drawRimBand();
+
+      const bandGeo = new THREE.CylinderGeometry(0.549, 0.546, 0.115, 64, 1, true, -Math.PI / 2, Math.PI * 2);
+      const bandMat = new THREE.MeshStandardMaterial({
+        map: bandTexture, metalness: 0.55, roughness: 0.38, envMapIntensity: 1.4
+      });
+      const bandMesh = new THREE.Mesh(bandGeo, bandMat);
+      bandMesh.position.y = 0.4975;
+      botJarGroup.add(bandMesh);
+
+      // Hand-painted botanical wrap canvas texture + front medallion
+      botCanvas = document.createElement('canvas');
+      botCanvas.width = 2048;
+      botCanvas.height = 1024;
+      botCtx = botCanvas.getContext('2d');
+      botTexture = new THREE.CanvasTexture(botCanvas);
+      botTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      botTexture.colorSpace = THREE.SRGBColorSpace;
+      drawBotanicalWrap();
+
+      const wrapGeo = new THREE.CylinderGeometry(0.547, 0.500, 1.00, 64, 1, true, -Math.PI / 2, Math.PI * 2);
+      const wrapMat = new THREE.MeshStandardMaterial({
+        map: botTexture, transparent: false, roughness: 0.46, metalness: 0.06,
+        envMapIntensity: 0.7, depthWrite: true
+      });
+      const wrapMesh = new THREE.Mesh(wrapGeo, wrapMat);
+      wrapMesh.position.y = 0.02;
+      botJarGroup.add(wrapMesh);
+
+      // 4. Braided Cotton Wick + Glowing Ember Tip
+      const wickCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.34, 0),
+        new THREE.Vector3(0.008, 0.41, 0.004),
+        new THREE.Vector3(-0.004, 0.48, 0)
+      ]);
+      const wickGeo = new THREE.TubeGeometry(wickCurve, 12, 0.011, 8, false);
+      const wickMat = new THREE.MeshStandardMaterial({ color: '#2b1b12', roughness: 0.9 });
+      candleGroup.add(new THREE.Mesh(wickGeo, wickMat));
+
+      const emberGeo = new THREE.SphereGeometry(0.013, 12, 12);
+      const emberMat = new THREE.MeshBasicMaterial({ color: '#ff8a2b' });
+      const emberMesh = new THREE.Mesh(emberGeo, emberMat);
+      emberMesh.position.set(-0.004, 0.482, 0);
+      candleGroup.add(emberMesh);
+
+      // 5. 3D Sculpted Teardrop Flame with Animated GLSL Shader
+      const flameProfile = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.042, 0.03),
+        new THREE.Vector2(0.056, 0.085),
+        new THREE.Vector2(0.042, 0.165),
+        new THREE.Vector2(0.016, 0.24),
+        new THREE.Vector2(0.0, 0.285)
+      ];
+      const flameGeo = new THREE.LatheGeometry(flameProfile, 24);
+      flameMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 }
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.NormalBlending,
+        vertexShader: `
+          uniform float uTime;
+          varying float vH;
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          void main() {
+            vH = clamp(position.y / 0.285, 0.0, 1.0);
+            vec3 pos = position;
+            float swayX = sin(uTime * 7.2 + vH * 4.5) * 0.014 * vH * vH;
+            float swayZ = cos(uTime * 5.8 + vH * 3.8) * 0.009 * vH * vH;
+            pos.x += swayX;
+            pos.z += swayZ;
+            pos.y *= 1.0 + sin(uTime * 10.5) * 0.04 * vH;
+            vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+            vViewPos = -mv.xyz;
+            vNormalView = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying float vH;
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          void main() {
+            float fresnel = abs(dot(normalize(vNormalView), normalize(vViewPos)));
+            vec3 blueBase = vec3(0.24, 0.42, 0.78);
+            vec3 coreWhite = vec3(1.0, 0.94, 0.68);
+            vec3 warmGold = vec3(0.98, 0.62, 0.14);
+            vec3 amberTip = vec3(0.86, 0.32, 0.04);
+
+            vec3 col = mix(warmGold, amberTip, smoothstep(0.42, 0.95, vH));
+            col = mix(col, coreWhite, smoothstep(0.45, 0.94, fresnel) * (1.0 - vH * 0.74));
+            col = mix(blueBase, col, smoothstep(0.02, 0.20, vH));
+
+            float flicker = 0.94 + 0.06 * sin(uTime * 13.0 + vH * 5.0);
+            float alpha = smoothstep(0.0, 0.07, vH) * (1.0 - smoothstep(0.86, 1.0, vH)) * (0.82 + 0.18 * fresnel);
+            gl_FragColor = vec4(col * flicker, clamp(alpha, 0.0, 0.98));
+          }
+        `
+      });
+      flameMesh = new THREE.Mesh(flameGeo, flameMat);
+      flameMesh.position.set(-0.004, 0.478, 0);
+      flameMesh.scale.set(0.72, 0.92, 0.72);
+      candleGroup.add(flameMesh);
+
+      // Soft warm glow halo sprite behind flame
+      const haloCanvas = document.createElement('canvas');
+      haloCanvas.width = 128;
+      haloCanvas.height = 128;
+      const hCtx = haloCanvas.getContext('2d');
+      const grad = hCtx.createRadialGradient(64, 64, 2, 64, 64, 64);
+      grad.addColorStop(0, 'rgba(255, 224, 150, 0.72)');
+      grad.addColorStop(0.35, 'rgba(232, 146, 56, 0.28)');
+      grad.addColorStop(1, 'rgba(232, 146, 56, 0)');
+      hCtx.fillStyle = grad;
+      hCtx.fillRect(0, 0, 128, 128);
+      const haloTex = new THREE.CanvasTexture(haloCanvas);
+      const haloMat = new THREE.SpriteMaterial({
+        map: haloTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.40
+      });
+      haloSprite = new THREE.Sprite(haloMat);
+      haloSprite.position.set(-0.004, 0.59, -0.02);
+      haloSprite.scale.set(0.50, 0.50, 1);
+      candleGroup.add(haloSprite);
+
+      // Warm PointLight emitting locally onto wax melt pool and glass rim
+      flameLight = new THREE.PointLight('#ffaa48', 1.85, 1.8, 2.0);
+      flameLight.position.set(0, 0.58, 0.05);
+      candleGroup.add(flameLight);
+
+      updateJarVisibility();
+      glReady = true;
+
+      // Redraw jar label, botanical wrap and rim band once Fraunces & Archivo finish loading
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          drawJarLabel();
+          drawBotanicalWrap();
+          drawRimBand();
+          if (reducedMotion) renderer.render(scene, camera);
+        });
+      }
+
+      // First crisp render + crossfade out poster
+      updateCandlePose(smoothStageProgress, (performance.now() - clockStart) * 0.001, 1);
+      renderer.render(scene, camera);
+      candleCanvas.classList.add('is-ready');
+      candlePoster.classList.add('is-hidden');
+      checkWebGLVisibility();
+    }
+
+    initCandleScene();
+</script>
+</body>
+</html>
